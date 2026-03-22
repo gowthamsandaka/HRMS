@@ -1,0 +1,2239 @@
+{
+  "positions": [
+    {
+      "id": 1,
+      "name": "CEO",
+      "level": 1,
+      "department": null,
+      "description": "Chief Executive Officer"
+    },
+    {
+      "id": 2,
+      "name": "CTO",
+      "level": 2,
+      "department": "Engineering",
+      "description": "Chief Technology Officer"
+    },
+    {
+      "id": 3,
+      "name": "CFO",
+      "level": 2,
+      "department": "Finance",
+      "description": "Chief Financial Officer"
+    },
+    {
+      "id": 4,
+      "name": "COO",
+      "level": 2,
+      "department": "Operations",
+      "description": "Chief Operating Officer"
+    },
+    {
+      "id": 5,
+      "name": "HR Director",
+      "level": 2,
+      "department": "Human Resources",
+      "description": "Head of Human Resources"
+    },
+    {
+      "id": 6,
+      "name": "Engineering Manager",
+      "level": 3,
+      "department": "Engineering",
+      "description": "Engineering Team Manager"
+    },
+    {
+      "id": 7,
+      "name": "Product Manager",
+      "level": 3,
+      "department": "Product",
+      "description": "Product Management"
+    },
+    {
+      "id": 8,
+      "name": "HR Manager",
+      "level": 3,
+      "department": "Human Resources",
+      "description": "HR Operations Manager"
+    },
+    {
+      "id": 9,
+      "name": "Marketing Head",
+      "level": 3,
+      "department": "Marketing",
+      "description": "Marketing Department Head"
+    },
+    {
+      "id": 10,
+      "name": "Lead Designer",
+      "level": 3,
+      "department": "Design",
+      "description": "Design Team Lead"
+    },
+    {
+      "id": 26,
+      "name": "Finance Manager",
+      "level": 3,
+      "department": "Finance",
+      "description": "Finance Manager"
+    },
+    {
+      "id": 11,
+      "name": "Tech Lead",
+      "level": 4,
+      "department": "Engineering",
+      "description": "Technical Team Lead"
+    },
+    {
+      "id": 12,
+      "name": "Senior Developer",
+      "level": 4,
+      "department": "Engineering",
+      "description": "Senior Software Developer"
+    },
+    {
+      "id": 13,
+      "name": "Senior Designer",
+      "level": 4,
+      "department": "Design",
+      "description": "Senior UI/UX Designer"
+    },
+    {
+      "id": 24,
+      "name": "Marketing Manager",
+      "level": 4,
+      "department": "Marketing",
+      "description": "Marketing Manager"
+    },
+    {
+      "id": 28,
+      "name": "Business Analyst",
+      "level": 4,
+      "department": "Product",
+      "description": "Business Analyst"
+    },
+    {
+      "id": 30,
+      "name": "Project Manager",
+      "level": 4,
+      "department": null,
+      "description": "Project Manager"
+    },
+    {
+      "level": 4,
+      "id": 31,
+      "department": "Engineering",
+      "description": "Software Engineering Team Lead",
+      "name": "Software Engineering Lead"
+    },
+    {
+      "id": 14,
+      "name": "Full Stack Developer",
+      "level": 5,
+      "department": "Engineering",
+      "description": "Full Stack Software Developer"
+    },
+    {
+      "id": 15,
+      "name": "Frontend Developer",
+      "level": 5,
+      "department": "Engineering",
+      "description": "Frontend Developer"
+    },
+    {
+      "id": 16,
+      "name": "Backend Developer",
+      "level": 5,
+      "department": "Engineering",
+      "description": "Backend Developer"
+    },
+    {
+      "id": 17,
+      "name": "DevOps Engineer",
+      "level": 5,
+      "department": "Engineering",
+      "description": "DevOps/Infrastructure Engineer"
+    },
+    {
+      "id": 18,
+      "name": "QA Engineer",
+      "level": 5,
+      "department": "Engineering",
+      "description": "Quality Assurance Engineer"
+    },
+    {
+      "id": 19,
+      "name": "UI Designer",
+      "level": 5,
+      "department": "Design",
+      "description": "UI Designer"
+    },
+    {
+      "id": 20,
+      "name": "UX Designer",
+      "level": 5,
+      "department": "Design",
+      "description": "UX Designer"
+    },
+    {
+      "id": 23,
+      "name": "HR Executive",
+      "level": 5,
+      "department": "Human Resources",
+      "description": "HR Executive"
+    },
+    {
+      "id": 25,
+      "name": "Marketing Executive",
+      "level": 5,
+      "department": "Marketing",
+      "description": "Marketing Executive"
+    },
+    {
+      "id": 27,
+      "name": "Accountant",
+      "level": 5,
+      "department": "Finance",
+      "description": "Accountant"
+    },
+    {
+      "id": 29,
+      "name": "Data Analyst",
+      "level": 5,
+      "department": "Product",
+      "description": "Data Analyst"
+    },
+    {
+      "id": 21,
+      "name": "Junior Developer",
+      "level": 6,
+      "department": "Engineering",
+      "description": "Junior Software Developer"
+    },
+    {
+      "id": 22,
+      "name": "Intern",
+      "level": 7,
+      "department": null,
+      "description": "Intern"
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "name": "Engineering",
+      "description": "Software development and AI operations",
+      "head_id": 5
+    },
+    {
+      "id": 2,
+      "name": "Human Resources",
+      "description": "Employee relations and talent management",
+      "head_id": 4
+    },
+    {
+      "id": 3,
+      "name": "Product",
+      "description": "Product management and strategy",
+      "head_id": 3
+    },
+    {
+      "id": 4,
+      "name": "Design",
+      "description": "UI/UX Design and creative services",
+      "head_id": 6
+    },
+    {
+      "id": 5,
+      "name": "Marketing",
+      "description": "Marketing, sales and brand management",
+      "head_id": 8
+    },
+    {
+      "id": 6,
+      "name": "Engineering 2",
+      "description": "",
+      "head_id": 12
+    }
+  ],
+  "employees": [
+    {
+      "id": 1,
+      "employee_id": "DB001",
+      "first_name": "Rajesh",
+      "last_name": "Kumar",
+      "email": "rajesh.kumar@dreambot.com",
+      "phone": "+919110591550",
+      "department_id": null,
+      "position_id": 1,
+      "role": "CEO",
+      "reports_to": null,
+      "status": "onleave",
+      "joining_date": "2022-01-10",
+      "avatar_color": "blue",
+      "salary": 150000,
+      "personal_email": "rajesh.kumar@dreambot.com",
+      "address": "Paramkusam Nagar",
+      "city": "Srikakulam",
+      "state": "AP",
+      "zip_code": "532001",
+      "country": "India",
+      "emergency_contact_name": "Krishna",
+      "emergency_contact_phone": "9110591550",
+      "emergency_contact_relationship": "Parent",
+      "blood_group": "B+",
+      "marital_status": "Single",
+      "department_name": null,
+      "emergency_contact": "",
+      "emergency_phone": "",
+      "date_of_birth": "1988-03-20",
+      "gender": "Male",
+      "reporting_manager_id": null
+    },
+    {
+      "id": 2,
+      "employee_id": "DB002",
+      "first_name": "Priya",
+      "last_name": "Sharma",
+      "email": "priya.sharma@dreambot.com",
+      "phone": "+919876543211",
+      "department_id": 3,
+      "position_id": 30,
+      "role": "Project Manager",
+      "reports_to": 3,
+      "status": "active",
+      "joining_date": "2022-03-15",
+      "avatar_color": "purple",
+      "salary": 95000,
+      "department_name": "Product",
+      "address": "",
+      "emergency_contact": "",
+      "emergency_phone": "",
+      "reporting_manager_id": 3,
+      "personal_email": "",
+      "date_of_birth": "",
+      "gender": "",
+      "blood_group": "",
+      "marital_status": "",
+      "city": "",
+      "state": "",
+      "emergency_contact_name": "",
+      "emergency_contact_phone": "",
+      "emergency_contact_relationship": ""
+    },
+    {
+      "id": 3,
+      "employee_id": "DB003",
+      "first_name": "Amit",
+      "last_name": "Patel",
+      "email": "amit.patel@dreambot.com",
+      "phone": "+919876543212",
+      "department_id": 3,
+      "position_id": 7,
+      "role": "Product Manager",
+      "reports_to": 1,
+      "status": "active",
+      "joining_date": "2022-02-01",
+      "avatar_color": "green",
+      "salary": 120000,
+      "reporting_manager_id": 1
+    },
+    {
+      "id": 4,
+      "employee_id": "DB004",
+      "first_name": "Sneha",
+      "last_name": "Reddy",
+      "email": "sneha.reddy@dreambot.com",
+      "phone": "+919876543213",
+      "department_id": 2,
+      "position_id": 8,
+      "role": "HR Manager",
+      "reports_to": 1,
+      "status": "active",
+      "joining_date": "2022-04-20",
+      "avatar_color": "pink",
+      "salary": 85000,
+      "reporting_manager_id": 1
+    },
+    {
+      "id": 5,
+      "employee_id": "DB005",
+      "first_name": "Vikram",
+      "last_name": "Singh",
+      "email": "vikram.singh@dreambot.com",
+      "phone": "+919876543214",
+      "department_id": 1,
+      "position_id": 14,
+      "role": "Full Stack Developer",
+      "reports_to": 1,
+      "status": "active",
+      "joining_date": "2023-01-05",
+      "avatar_color": "orange",
+      "salary": 75000,
+      "reporting_manager_id": 1,
+      "department_name": "Engineering"
+    },
+    {
+      "id": 6,
+      "employee_id": "DB006",
+      "first_name": "Ananya",
+      "last_name": "Gupta",
+      "email": "ananya.gupta@dreambot.com",
+      "phone": "+919876543215",
+      "department_id": 4,
+      "position_id": 10,
+      "role": "Lead Designer",
+      "reports_to": 1,
+      "status": "active",
+      "joining_date": "2022-06-10",
+      "avatar_color": "teal",
+      "salary": 90000,
+      "reporting_manager_id": 1,
+      "gender": "Female",
+      "marital_status": "Married"
+    },
+    {
+      "id": 7,
+      "employee_id": "DB007",
+      "first_name": "Karthik",
+      "last_name": "Iyer",
+      "email": "karthik.iyer@dreambot.com",
+      "phone": "+919876543216",
+      "department_id": 6,
+      "position_id": 17,
+      "role": "DevOps Engineer",
+      "reports_to": 12,
+      "status": "active",
+      "joining_date": "2023-03-01",
+      "avatar_color": "blue",
+      "salary": 85000,
+      "reporting_manager_id": 12,
+      "gender": "Male",
+      "marital_status": "Single"
+    },
+    {
+      "id": 8,
+      "employee_id": "DB008",
+      "first_name": "Meera",
+      "last_name": "Nair",
+      "email": "meera.nair@dreambot.com",
+      "phone": "+919876543217",
+      "department_id": 5,
+      "position_id": 9,
+      "role": "Marketing Head",
+      "reports_to": 1,
+      "status": "active",
+      "joining_date": "2022-08-15",
+      "avatar_color": "purple",
+      "salary": 100000,
+      "reporting_manager_id": 1
+    },
+    {
+      "id": 9,
+      "employee_id": "DB009",
+      "first_name": "Arjun",
+      "last_name": "Menon",
+      "email": "arjun.menon@dreambot.com",
+      "phone": "+919876543218",
+      "department_id": 3,
+      "position_id": 21,
+      "role": "Junior Developer",
+      "reports_to": 3,
+      "status": "active",
+      "joining_date": "2024-01-10",
+      "avatar_color": "green",
+      "salary": 55000,
+      "reporting_manager_id": 3
+    },
+    {
+      "id": 10,
+      "employee_id": "DB010",
+      "first_name": "Divya",
+      "last_name": "Krishnan",
+      "email": "divya.krishnan@dreambot.com",
+      "phone": "+919876543219",
+      "department_id": 4,
+      "position_id": 19,
+      "role": "UI Designer",
+      "reports_to": 6,
+      "status": "active",
+      "joining_date": "2024-06-01",
+      "avatar_color": "pink",
+      "salary": 60000,
+      "reporting_manager_id": 6,
+      "gender": "Female",
+      "marital_status": "Single"
+    },
+    {
+      "id": 11,
+      "employee_id": "DB011",
+      "first_name": "Manoj",
+      "last_name": "Sandaka",
+      "email": "manoj.sandaka@dreamebot.in",
+      "phone": "+919110509110",
+      "department_name": "Engineering",
+      "role": "Intern",
+      "position_id": 22,
+      "reports_to": 5,
+      "salary": 150000,
+      "joining_date": "2026-03-21",
+      "status": "active",
+      "address": "Vizag",
+      "emergency_contact": "",
+      "emergency_phone": "",
+      "avatar_color": "pink",
+      "department_id": 1,
+      "reporting_manager_id": 5,
+      "personal_email": "",
+      "date_of_birth": "",
+      "gender": "",
+      "blood_group": "",
+      "marital_status": "",
+      "city": "",
+      "state": "",
+      "emergency_contact_name": "",
+      "emergency_contact_phone": "",
+      "emergency_contact_relationship": ""
+    },
+    {
+      "id": 12,
+      "employee_id": "DB012",
+      "first_name": "Gowtham",
+      "last_name": "Sandaka",
+      "email": "gowtham.sandaka@dreambot.com",
+      "phone": "+919110591550",
+      "personal_email": "",
+      "date_of_birth": "2000-11-17",
+      "gender": "Male",
+      "blood_group": "O+",
+      "marital_status": "Single",
+      "department_name": "Engineering 2",
+      "role": "Software Engineering Lead",
+      "position_id": 31,
+      "reports_to": 1,
+      "salary": 150000,
+      "joining_date": "2026-03-22",
+      "status": "active",
+      "address": "Paramkusam Nagar",
+      "city": "",
+      "state": "",
+      "emergency_contact_name": "Krishna",
+      "emergency_contact_phone": "9110591550",
+      "emergency_contact_relationship": "Parent",
+      "department_id": 6,
+      "avatar_color": "teal",
+      "reporting_manager_id": 1
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "name": "Admin",
+      "description": "Full system access - Can manage all employees, departments, payroll, settings. CTO and HR have this role.",
+      "permissions": [
+        "all"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Manager",
+      "description": "Team management - Can view and manage employees under them, approve leaves, view reports.",
+      "permissions": [
+        "view_employees",
+        "edit_employees",
+        "approve_leave",
+        "view_reports",
+        "manage_attendance",
+        "view_payroll"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Employee",
+      "description": "Basic access - Can view own profile, apply for leave, view attendance and payslip.",
+      "permissions": [
+        "view_profile",
+        "apply_leave",
+        "view_attendance",
+        "view_payslip"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "employee_id": 1,
+      "username": "rajesh.kumar",
+      "email": "rajesh.kumar@dreambot.com",
+      "role_id": 1,
+      "status": "onleave",
+      "last_login": "2026-03-22T15:23:06.800Z",
+      "created_at": "2022-01-10",
+      "password": "rajesh123"
+    },
+    {
+      "id": 2,
+      "employee_id": 2,
+      "username": "priya.sharma",
+      "email": "priya.sharma@dreambot.com",
+      "role_id": 3,
+      "status": "active",
+      "last_login": "2026-03-22T14:23:19.576Z",
+      "created_at": "2022-03-15",
+      "password": "priya123"
+    },
+    {
+      "id": 3,
+      "employee_id": 3,
+      "username": "amit.patel",
+      "email": "amit.patel@dreambot.com",
+      "role_id": 2,
+      "status": "active",
+      "last_login": "2026-03-22T14:47:47.567Z",
+      "created_at": "2022-02-01",
+      "password": "amit123"
+    },
+    {
+      "id": 4,
+      "employee_id": 4,
+      "username": "sneha.reddy",
+      "email": "sneha.reddy@dreambot.com",
+      "role_id": 1,
+      "status": "active",
+      "last_login": "2026-03-21T08:45:00",
+      "created_at": "2022-04-20",
+      "password": "sneha123"
+    },
+    {
+      "id": 5,
+      "employee_id": 5,
+      "username": "vikram.singh",
+      "email": "vikram.singh@dreambot.com",
+      "role_id": 2,
+      "status": "active",
+      "last_login": "2026-03-22T12:15:34.494Z",
+      "created_at": "2023-01-05",
+      "password": "vikram123"
+    },
+    {
+      "id": 6,
+      "employee_id": 6,
+      "username": "ananya.gupta",
+      "email": "ananya.gupta@dreambot.com",
+      "role_id": 2,
+      "status": "active",
+      "last_login": "2026-03-22T15:24:13.292Z",
+      "created_at": "2022-06-10",
+      "password": "ananya123"
+    },
+    {
+      "id": 7,
+      "employee_id": 7,
+      "username": "karthik.iyer",
+      "email": "karthik.iyer@dreambot.com",
+      "role_id": 3,
+      "status": "active",
+      "last_login": "2026-03-22T15:50:50.044Z",
+      "created_at": "2023-03-01",
+      "password": "karthik123"
+    },
+    {
+      "id": 8,
+      "employee_id": 8,
+      "username": "meera.nair",
+      "email": "meera.nair@dreambot.com",
+      "role_id": 2,
+      "status": "active",
+      "last_login": "2026-03-19T16:30:00",
+      "created_at": "2022-08-15",
+      "password": "meera123"
+    },
+    {
+      "id": 9,
+      "employee_id": 9,
+      "username": "arjun.menon",
+      "email": "arjun.menon@dreambot.com",
+      "role_id": 3,
+      "status": "active",
+      "last_login": "2026-03-21T09:15:00",
+      "created_at": "2024-01-10",
+      "password": "arjun123"
+    },
+    {
+      "id": 10,
+      "employee_id": 10,
+      "username": "divya.krishnan",
+      "email": "divya.krishnan@dreambot.com",
+      "role_id": 3,
+      "status": "inactive",
+      "last_login": "2026-03-22T15:24:58.518Z",
+      "created_at": "2024-06-01",
+      "password": "divya123"
+    },
+    {
+      "id": 11,
+      "status": "active",
+      "email": "manoj.sandaka@dreamebot.in",
+      "username": "manoj.sandaka",
+      "last_login": "2026-03-22T15:38:02.855Z",
+      "role_id": 3,
+      "created_at": "2026-03-22",
+      "employee_id": 11,
+      "password": "manoj123"
+    },
+    {
+      "id": 12,
+      "employee_id": 12,
+      "username": "gowtham.sandaka",
+      "email": "gowtham.sandaka@dreambot.com",
+      "role_id": 2,
+      "status": "active",
+      "last_login": "2026-03-22T15:04:51.870Z",
+      "created_at": "2026-03-22",
+      "password": "gowtham123"
+    }
+  ],
+  "leave_types": [
+    {
+      "id": 1,
+      "name": "Casual Leave",
+      "days_per_year": 10,
+      "color": "blue",
+      "carry_forward": false,
+      "description": "For personal matters",
+      "code": "CA",
+      "max_carry_forward": 0,
+      "is_paid": true,
+      "requires_approval": true
+    },
+    {
+      "id": 2,
+      "name": "Sick Leave",
+      "days_per_year": 11,
+      "color": "green",
+      "carry_forward": true,
+      "description": "Medical emergencies",
+      "code": "SI",
+      "max_carry_forward": 0,
+      "is_paid": true,
+      "requires_approval": true
+    },
+    {
+      "id": 3,
+      "name": "Vacation Leave",
+      "days_per_year": 21,
+      "color": "yellow",
+      "carry_forward": true,
+      "description": "Annual vacation"
+    },
+    {
+      "id": 4,
+      "name": "Personal Leave",
+      "days_per_year": 5,
+      "color": "purple",
+      "carry_forward": false,
+      "description": "Personal work"
+    },
+    {
+      "id": 5,
+      "name": "Maternity Leave",
+      "days_per_year": 180,
+      "color": "pink",
+      "carry_forward": false,
+      "description": "Maternity benefit"
+    }
+  ],
+  "leave_requests": [
+    {
+      "id": 1,
+      "employee_id": 5,
+      "leave_type_id": 3,
+      "start_date": "2026-03-25",
+      "end_date": "2026-03-28",
+      "days": 4,
+      "status": "pending",
+      "reason": "Family vacation to Kerala",
+      "applied_date": "2026-03-18"
+    },
+    {
+      "id": 2,
+      "employee_id": 9,
+      "leave_type_id": 2,
+      "start_date": "2026-03-22",
+      "end_date": "2026-03-22",
+      "days": 1,
+      "status": "approved",
+      "reason": "Doctor appointment",
+      "applied_date": "2026-03-20",
+      "approved_by": 1,
+      "approved_date": "2026-03-22",
+      "comments": null
+    },
+    {
+      "id": 3,
+      "employee_id": 7,
+      "leave_type_id": 1,
+      "start_date": "2026-03-22",
+      "end_date": "2026-03-22",
+      "days": 1,
+      "status": "approved",
+      "reason": "Personal work - bank visit",
+      "applied_date": "2026-03-19",
+      "approved_by": 1,
+      "approved_date": "2026-03-21",
+      "comments": null
+    },
+    {
+      "id": 4,
+      "employee_id": 2,
+      "leave_type_id": 3,
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-05",
+      "days": 5,
+      "status": "approved",
+      "reason": "Annual family trip",
+      "applied_date": "2026-03-10"
+    },
+    {
+      "id": 5,
+      "employee_id": 6,
+      "leave_type_id": 2,
+      "start_date": "2026-03-20",
+      "end_date": "2026-03-20",
+      "days": 1,
+      "status": "approved",
+      "reason": "Not feeling well",
+      "applied_date": "2026-03-19"
+    },
+    {
+      "id": 6,
+      "employee_id": 1,
+      "leave_type_id": 1,
+      "start_date": "2026-03-22",
+      "end_date": "2026-03-23",
+      "days": 2,
+      "half_day": false,
+      "half_day_type": "first_half",
+      "reason": "I want leave",
+      "status": "approved",
+      "applied_date": "2026-03-22",
+      "approved_by": 1,
+      "approved_date": "2026-03-22",
+      "comments": null
+    },
+    {
+      "id": 7,
+      "employee_id": 10,
+      "leave_type_id": 4,
+      "start_date": "2026-03-31",
+      "end_date": "2026-03-31",
+      "days": 1,
+      "half_day": false,
+      "half_day_type": "first_half",
+      "reason": "I have a journey ",
+      "status": "approved",
+      "applied_date": "2026-03-22",
+      "approved_by": 6,
+      "approved_date": "2026-03-22",
+      "comments": null
+    }
+  ],
+  "leave_balances": [
+    {
+      "id": 1,
+      "employee_id": 1,
+      "leave_type_id": 1,
+      "balance": 9,
+      "year": 2026,
+      "used": 1
+    },
+    {
+      "id": 2,
+      "employee_id": 1,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 3,
+      "employee_id": 1,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 4,
+      "employee_id": 1,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 5,
+      "employee_id": 1,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 7,
+      "employee_id": 2,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 8,
+      "employee_id": 2,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 9,
+      "employee_id": 2,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 10,
+      "employee_id": 2,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 11,
+      "employee_id": 2,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 13,
+      "employee_id": 3,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 14,
+      "employee_id": 3,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 15,
+      "employee_id": 3,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 16,
+      "employee_id": 3,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 17,
+      "employee_id": 3,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 19,
+      "employee_id": 4,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 20,
+      "employee_id": 4,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 21,
+      "employee_id": 4,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 22,
+      "employee_id": 4,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 23,
+      "employee_id": 4,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 25,
+      "employee_id": 5,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 26,
+      "employee_id": 5,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 27,
+      "employee_id": 5,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 28,
+      "employee_id": 5,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 29,
+      "employee_id": 5,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 31,
+      "employee_id": 6,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 32,
+      "employee_id": 6,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 33,
+      "employee_id": 6,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 34,
+      "employee_id": 6,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 35,
+      "employee_id": 6,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 37,
+      "employee_id": 7,
+      "leave_type_id": 1,
+      "balance": 9,
+      "year": 2026,
+      "used": 1
+    },
+    {
+      "id": 38,
+      "employee_id": 7,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 39,
+      "employee_id": 7,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 40,
+      "employee_id": 7,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 41,
+      "employee_id": 7,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 43,
+      "employee_id": 8,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 44,
+      "employee_id": 8,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 45,
+      "employee_id": 8,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 46,
+      "employee_id": 8,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 47,
+      "employee_id": 8,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 49,
+      "employee_id": 9,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 50,
+      "employee_id": 9,
+      "leave_type_id": 2,
+      "balance": 10,
+      "year": 2026,
+      "used": 1
+    },
+    {
+      "id": 51,
+      "employee_id": 9,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 52,
+      "employee_id": 9,
+      "leave_type_id": 4,
+      "balance": 5,
+      "year": 2026
+    },
+    {
+      "id": 53,
+      "employee_id": 9,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "id": 55,
+      "employee_id": 10,
+      "leave_type_id": 1,
+      "balance": 10,
+      "year": 2026
+    },
+    {
+      "id": 56,
+      "employee_id": 10,
+      "leave_type_id": 2,
+      "balance": 11,
+      "year": 2026
+    },
+    {
+      "id": 57,
+      "employee_id": 10,
+      "leave_type_id": 3,
+      "balance": 21,
+      "year": 2026
+    },
+    {
+      "id": 58,
+      "employee_id": 10,
+      "leave_type_id": 4,
+      "balance": 4,
+      "year": 2026,
+      "used": 1
+    },
+    {
+      "id": 59,
+      "employee_id": 10,
+      "leave_type_id": 5,
+      "balance": 180,
+      "year": 2026
+    },
+    {
+      "employee_id": 12,
+      "balance": 10,
+      "id": 60,
+      "used": 0,
+      "year": 2026,
+      "leave_type_id": 1
+    },
+    {
+      "employee_id": 12,
+      "balance": 11,
+      "id": 61,
+      "used": 0,
+      "year": 2026,
+      "leave_type_id": 2
+    },
+    {
+      "employee_id": 12,
+      "balance": 21,
+      "id": 62,
+      "used": 0,
+      "year": 2026,
+      "leave_type_id": 3
+    },
+    {
+      "employee_id": 12,
+      "balance": 5,
+      "id": 63,
+      "used": 0,
+      "year": 2026,
+      "leave_type_id": 4
+    },
+    {
+      "employee_id": 12,
+      "balance": 180,
+      "id": 64,
+      "used": 0,
+      "year": 2026,
+      "leave_type_id": 5
+    }
+  ],
+  "attendance": [
+    {
+      "id": 1,
+      "employee_id": 1,
+      "check_in": "08:45",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 2,
+      "employee_id": 2,
+      "check_in": "09:00",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 3,
+      "employee_id": 3,
+      "check_in": "08:30",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 4,
+      "employee_id": 4,
+      "check_in": "08:50",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 5,
+      "employee_id": 5,
+      "check_in": "09:15",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 6,
+      "employee_id": 6,
+      "check_in": null,
+      "check_out": null,
+      "status": "leave",
+      "location": null,
+      "date": "2026-03-21"
+    },
+    {
+      "id": 7,
+      "employee_id": 7,
+      "check_in": "09:05",
+      "check_out": null,
+      "status": "present",
+      "location": "Office",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 8,
+      "employee_id": 8,
+      "check_in": "08:55",
+      "check_out": null,
+      "status": "present",
+      "location": "Remote",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 9,
+      "employee_id": 9,
+      "check_in": "09:10",
+      "check_out": null,
+      "status": "present",
+      "location": "Remote",
+      "date": "2026-03-21"
+    },
+    {
+      "id": 10,
+      "employee_id": 10,
+      "check_in": null,
+      "check_out": null,
+      "status": "absent",
+      "location": null,
+      "date": "2026-03-21"
+    }
+  ],
+  "activities": [
+    {
+      "id": 62,
+      "employee_id": 10,
+      "activity_type": "leave_approved",
+      "description": "Divya Krishnan's leave request was approved",
+      "status": "success",
+      "created_at": "2026-03-22T15:25:58.219Z"
+    },
+    {
+      "id": 61,
+      "employee_id": 10,
+      "activity_type": "leave_applied",
+      "description": "Divya Krishnan applied for 1 day(s) of Personal Leave",
+      "status": "success",
+      "created_at": "2026-03-22T15:25:39.390Z"
+    },
+    {
+      "id": 60,
+      "employee_id": 7,
+      "activity_type": "reporting_change",
+      "description": "Karthik Iyer now reports to Gowtham Sandaka",
+      "status": "success",
+      "created_at": "2026-03-22T14:54:13.416Z"
+    },
+    {
+      "id": 59,
+      "activity_type": "password_reset",
+      "description": "Password reset for gowtham.sandaka by admin",
+      "employee_id": 12,
+      "created_at": "2026-03-22T14:45:35.408Z",
+      "status": "info"
+    },
+    {
+      "id": 58,
+      "activity_type": "password_reset",
+      "description": "Password reset for gowtham.sandaka by admin",
+      "employee_id": 12,
+      "created_at": "2026-03-22T14:45:17.376Z",
+      "status": "info"
+    },
+    {
+      "id": 57,
+      "activity_type": "password_reset",
+      "description": "Password reset for gowtham.sandaka by admin",
+      "employee_id": 12,
+      "created_at": "2026-03-22T14:42:25.695Z",
+      "status": "info"
+    },
+    {
+      "id": 55,
+      "employee_id": 12,
+      "activity_type": "employee_added",
+      "description": "Gowtham Sandaka was added to the organization",
+      "status": "success",
+      "created_at": "2026-03-22T14:39:26.508Z"
+    },
+    {
+      "id": 56,
+      "employee_id": 12,
+      "activity_type": "head_assigned",
+      "description": "Gowtham Sandaka was assigned as head of Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-22T14:39:26.508Z"
+    },
+    {
+      "id": 52,
+      "employee_id": 2,
+      "activity_type": "subordinates_reassigned",
+      "description": "1 employee(s) from Engineering 2 reassigned to Rajesh Kumar (previous head moved)",
+      "status": "info",
+      "created_at": "2026-03-22T12:43:57.646Z"
+    },
+    {
+      "id": 53,
+      "employee_id": 2,
+      "activity_type": "head_removed",
+      "description": "Priya Sharma is no longer head of Engineering 2",
+      "status": "info",
+      "created_at": "2026-03-22T12:43:57.646Z"
+    },
+    {
+      "id": 54,
+      "employee_id": 2,
+      "activity_type": "reporting_change",
+      "description": "Priya Sharma now reports to Amit Patel",
+      "status": "success",
+      "created_at": "2026-03-22T12:43:57.646Z"
+    },
+    {
+      "id": 51,
+      "employee_id": 7,
+      "activity_type": "reporting_change",
+      "description": "Karthik Iyer now reports to Priya Sharma",
+      "status": "success",
+      "created_at": "2026-03-22T12:43:33.408Z"
+    },
+    {
+      "id": 49,
+      "employee_id": 2,
+      "activity_type": "reporting_change",
+      "description": "Priya Sharma now reports to Rajesh Kumar",
+      "status": "success",
+      "created_at": "2026-03-22T12:42:55.703Z"
+    },
+    {
+      "id": 50,
+      "employee_id": 2,
+      "activity_type": "head_assigned",
+      "description": "Priya Sharma was assigned as head of Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-22T12:42:55.703Z"
+    },
+    {
+      "id": 47,
+      "employee_id": 2,
+      "activity_type": "head_removed",
+      "description": "Priya Sharma is no longer head of Engineering 2",
+      "status": "info",
+      "created_at": "2026-03-22T12:26:03.63Z"
+    },
+    {
+      "id": 48,
+      "employee_id": 2,
+      "activity_type": "role_change",
+      "description": "Priya Sharma role changed from CTO to Project Manager",
+      "status": "success",
+      "created_at": "2026-03-22T12:26:03.63Z"
+    },
+    {
+      "id": 46,
+      "employee_id": 2,
+      "activity_type": "department_transfer",
+      "description": "Priya Sharma transferred from Engineering 2 to Product. Now reports to Amit Patel",
+      "status": "success",
+      "created_at": "2026-03-22T12:19:55.568Z"
+    },
+    {
+      "id": 45,
+      "employee_id": 11,
+      "activity_type": "department_transfer",
+      "description": "Manoj Sandaka transferred from Engineering 2 to Engineering. Now reports to Vikram Singh",
+      "status": "success",
+      "created_at": "2026-03-22T12:14:37.997Z"
+    },
+    {
+      "id": 44,
+      "employee_id": 11,
+      "activity_type": "department_transfer",
+      "description": "Manoj Sandaka transferred from Engineering to Engineering 2. Now reports to Priya Sharma",
+      "status": "success",
+      "created_at": "2026-03-22T12:13:13.562Z"
+    },
+    {
+      "id": 43,
+      "employee_id": 11,
+      "activity_type": "department_transfer",
+      "description": "Manoj Sandaka transferred from Engineering 2 to Engineering. Now reports to Vikram Singh",
+      "status": "success",
+      "created_at": "2026-03-22T12:12:46.132Z"
+    },
+    {
+      "id": 42,
+      "employee_id": 11,
+      "activity_type": "department_transfer",
+      "description": "Manoj Sandaka transferred from Engineering to Engineering 2. Now reports to Priya Sharma",
+      "status": "success",
+      "created_at": "2026-03-22T12:10:14.695Z"
+    },
+    {
+      "id": 41,
+      "employee_id": 11,
+      "activity_type": "department_transfer",
+      "description": "Manoj Sandaka transferred from Engineering 2 to Engineering",
+      "status": "success",
+      "created_at": "2026-03-22T11:55:49.729Z"
+    },
+    {
+      "id": 39,
+      "employee_id": 2,
+      "activity_type": "department_change",
+      "description": "Priya Sharma transferred from Product to Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-22T11:39:44.689Z"
+    },
+    {
+      "id": 40,
+      "employee_id": 2,
+      "activity_type": "reporting_change",
+      "description": "Priya Sharma now reports to Rajesh Kumar",
+      "status": "success",
+      "created_at": "2026-03-22T11:39:44.689Z"
+    },
+    {
+      "id": 37,
+      "employee_id": 5,
+      "activity_type": "employee_transfer",
+      "description": "Vikram Singh transferred from Engineering 2 to Engineering",
+      "status": "success",
+      "created_at": "2026-03-22T11:34:03.144Z"
+    },
+    {
+      "id": 38,
+      "employee_id": 5,
+      "activity_type": "department_head_change",
+      "description": "Vikram Singh was assigned as head of Engineering",
+      "status": "success",
+      "created_at": "2026-03-22T11:34:03.144Z"
+    },
+    {
+      "id": 36,
+      "employee_id": 1,
+      "activity_type": "status_change",
+      "description": "Rajesh Kumar status changed to onleave",
+      "status": "success",
+      "created_at": "2026-03-22T10:09:06.363Z"
+    },
+    {
+      "id": 35,
+      "employee_id": 1,
+      "activity_type": "profile_update",
+      "description": "Rajesh Kumar updated their profile",
+      "status": "success",
+      "created_at": "2026-03-22T10:06:17.44Z"
+    },
+    {
+      "id": 34,
+      "employee_id": 1,
+      "activity_type": "leave_approved",
+      "description": "Rajesh Kumar's leave request was approved",
+      "status": "success",
+      "created_at": "2026-03-22T10:00:22.731Z"
+    },
+    {
+      "id": 33,
+      "employee_id": 1,
+      "activity_type": "leave_applied",
+      "description": "Rajesh Kumar applied for 1 day(s) of Casual Leave",
+      "status": "success",
+      "created_at": "2026-03-22T09:58:48.685Z"
+    },
+    {
+      "id": 32,
+      "employee_id": 9,
+      "activity_type": "leave_approved",
+      "description": "Arjun Menon's leave request was approved",
+      "status": "success",
+      "created_at": "2026-03-22T09:57:26.289Z"
+    },
+    {
+      "id": 31,
+      "employee_id": 1,
+      "activity_type": "profile_update",
+      "description": "Rajesh Kumar updated their profile",
+      "status": "success",
+      "created_at": "2026-03-22T09:53:07.174Z"
+    },
+    {
+      "id": 30,
+      "employee_id": null,
+      "activity_type": "policy_change",
+      "description": "Leave policy \"Casual Leave\" changed from 12 to 10 days for all employees",
+      "status": "info",
+      "created_at": "2026-03-22T09:26:12.556Z"
+    },
+    {
+      "id": 29,
+      "employee_id": null,
+      "activity_type": "policy_change",
+      "description": "Leave policy \"Sick Leave\" changed from 10 to 11 days for all employees",
+      "status": "info",
+      "created_at": "2026-03-22T09:25:53.755Z"
+    },
+    {
+      "id": 28,
+      "employee_id": null,
+      "activity_type": "security_update",
+      "description": "Security settings updated: Session timeout changed to 480 minutes",
+      "status": "warning",
+      "created_at": "2026-03-22T09:12:14.611Z"
+    },
+    {
+      "id": 27,
+      "employee_id": null,
+      "activity_type": "policy_change",
+      "description": "Leave policy \"Sick Leave\" changed from 11 to 10 days for all employees",
+      "status": "info",
+      "created_at": "2026-03-22T09:10:23.772Z"
+    },
+    {
+      "id": 26,
+      "employee_id": null,
+      "activity_type": "policy_change",
+      "description": "Leave policy \"Paternity Leave\" was removed from the organization",
+      "status": "warning",
+      "created_at": "2026-03-22T09:01:17.833Z"
+    },
+    {
+      "id": 25,
+      "employee_id": null,
+      "activity_type": "policy_change",
+      "description": "Leave policy \"Sick Leave\" changed from 10 to 11 days for all employees",
+      "status": "info",
+      "created_at": "2026-03-22T09:00:46.632Z"
+    },
+    {
+      "id": 22,
+      "employee_id": 2,
+      "activity_type": "department_change",
+      "description": "Priya Sharma transferred from Product to Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-22T08:43:54.343Z"
+    },
+    {
+      "id": 23,
+      "employee_id": 2,
+      "activity_type": "reporting_change",
+      "description": "Priya Sharma now reports to Rajesh Kumar",
+      "status": "success",
+      "created_at": "2026-03-22T08:43:54.343Z"
+    },
+    {
+      "id": 24,
+      "employee_id": 2,
+      "activity_type": "head_assigned",
+      "description": "Priya Sharma was assigned as head of Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-22T08:43:54.343Z"
+    },
+    {
+      "id": 20,
+      "employee_id": 2,
+      "activity_type": "department_change",
+      "description": "Priya Sharma transferred from Engineering 2 to Product",
+      "status": "success",
+      "created_at": "2026-03-22T08:24:52.105Z"
+    },
+    {
+      "id": 21,
+      "employee_id": 2,
+      "activity_type": "reporting_change",
+      "description": "Priya Sharma now reports to Amit Patel",
+      "status": "success",
+      "created_at": "2026-03-22T08:24:52.105Z"
+    },
+    {
+      "id": 18,
+      "employee_id": 2,
+      "activity_type": "employee_transfer",
+      "description": "Priya Sharma transferred from Engineering to Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-21T15:57:43.871Z"
+    },
+    {
+      "id": 19,
+      "employee_id": 2,
+      "activity_type": "department_head_change",
+      "description": "Priya Sharma was assigned as head of Engineering 2",
+      "status": "success",
+      "created_at": "2026-03-21T15:57:43.871Z"
+    },
+    {
+      "id": 17,
+      "employee_id": 11,
+      "activity_type": "employee_added",
+      "description": "Manoj Sandaka was added to the organization",
+      "status": "success",
+      "created_at": "2026-03-21T15:17:45.437Z"
+    },
+    {
+      "id": 16,
+      "employee_id": 1,
+      "activity_type": "profile_update",
+      "description": "Rajesh Kumar updated their profile",
+      "status": "success",
+      "created_at": "2026-03-21T15:04:04.105Z"
+    },
+    {
+      "id": 15,
+      "employee_id": 1,
+      "activity_type": "profile_update",
+      "description": "Rajesh Kumar updated their profile",
+      "status": "success",
+      "created_at": "2026-03-21T15:03:38.36Z"
+    },
+    {
+      "id": 14,
+      "employee_id": 1,
+      "activity_type": "profile_update",
+      "description": "Rajesh Kumar updated their profile",
+      "status": "success",
+      "created_at": "2026-03-21T15:02:41.873Z"
+    },
+    {
+      "id": 13,
+      "employee_id": 7,
+      "activity_type": "leave_approved",
+      "description": "Karthik Iyer's leave request was approved",
+      "status": "success",
+      "created_at": "2026-03-21T14:45:50.431Z"
+    },
+    {
+      "id": 12,
+      "employee_id": 5,
+      "activity_type": "department_head_change",
+      "description": "Vikram Singh was assigned as head of Engineering",
+      "status": "success",
+      "created_at": "2026-03-21T14:40:52.293Z"
+    },
+    {
+      "id": 11,
+      "employee_id": 2,
+      "activity_type": "department_head_change",
+      "description": "Priya Sharma was assigned as head of Engineering",
+      "status": "success",
+      "created_at": "2026-03-21T14:30:36.095Z"
+    },
+    {
+      "id": 10,
+      "employee_id": 5,
+      "activity_type": "department_head_change",
+      "description": "Vikram Singh was assigned as head of Engineering",
+      "status": "success",
+      "created_at": "2026-03-21T14:30:17.172Z"
+    },
+    {
+      "id": 9,
+      "employee_id": 9,
+      "activity_type": "department_transfer",
+      "description": "Arjun Menon transferred from Engineering to Product",
+      "status": "success",
+      "created_at": "2026-03-21T14:18:28.887Z"
+    },
+    {
+      "id": 1,
+      "employee_id": 5,
+      "activity_type": "leave_request",
+      "description": "Vikram Singh applied for vacation leave",
+      "status": "pending",
+      "created_at": "2026-03-21T14:07:41.944Z"
+    },
+    {
+      "id": 2,
+      "employee_id": 1,
+      "activity_type": "check_in",
+      "description": "Rajesh Kumar checked in at Office",
+      "status": "success",
+      "created_at": "2026-03-21T13:52:41.944Z"
+    },
+    {
+      "id": 3,
+      "employee_id": null,
+      "activity_type": "payroll",
+      "description": "February payroll processing completed",
+      "status": "success",
+      "created_at": "2026-03-21T12:17:41.944Z"
+    },
+    {
+      "id": 4,
+      "employee_id": 9,
+      "activity_type": "leave_request",
+      "description": "Arjun Menon applied for sick leave",
+      "status": "pending",
+      "created_at": "2026-03-21T11:17:41.944Z"
+    },
+    {
+      "id": 5,
+      "employee_id": 7,
+      "activity_type": "leave_request",
+      "description": "Karthik Iyer applied for casual leave",
+      "status": "pending",
+      "created_at": "2026-03-21T09:17:41.944Z"
+    },
+    {
+      "id": 6,
+      "employee_id": 4,
+      "activity_type": "onboarding",
+      "description": "Sneha Reddy completed new hire documentation",
+      "status": "success",
+      "created_at": "2026-03-20T14:17:41.944Z"
+    },
+    {
+      "id": 7,
+      "employee_id": 8,
+      "activity_type": "report",
+      "description": "Meera Nair generated marketing report",
+      "status": "success",
+      "created_at": "2026-03-20T12:17:41.944Z"
+    },
+    {
+      "id": 8,
+      "employee_id": 1,
+      "activity_type": "system",
+      "description": "Rajesh Kumar updated system settings",
+      "status": "success",
+      "created_at": "2026-03-19T14:17:41.944Z"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Sprint Planning",
+      "description": "Weekly sprint planning meeting",
+      "event_type": "meeting",
+      "event_date": "2026-03-22",
+      "event_time": "10:00",
+      "all_day": false
+    },
+    {
+      "id": 2,
+      "title": "Priya Birthday",
+      "description": "Birthday celebration for Priya",
+      "event_type": "birthday",
+      "event_date": "2026-03-25",
+      "event_time": null,
+      "all_day": true
+    },
+    {
+      "id": 3,
+      "title": "Payroll Processing",
+      "description": "Monthly payroll",
+      "event_type": "payroll",
+      "event_date": "2026-03-31",
+      "event_time": "14:00",
+      "all_day": false
+    },
+    {
+      "id": 4,
+      "title": "Team Outing",
+      "description": "Quarterly team outing",
+      "event_type": "event",
+      "event_date": "2026-04-05",
+      "event_time": "10:00",
+      "all_day": false
+    },
+    {
+      "id": 5,
+      "title": "Good Friday",
+      "description": "Office closed",
+      "event_type": "holiday",
+      "event_date": "2026-04-03",
+      "event_time": null,
+      "all_day": true
+    },
+    {
+      "id": 6,
+      "title": "Q1 Review",
+      "description": "Q1 performance review",
+      "event_type": "meeting",
+      "event_date": "2026-04-01",
+      "event_time": "09:00",
+      "all_day": false
+    },
+    {
+      "id": 7,
+      "title": "AWS Training",
+      "description": "Cloud training session",
+      "event_type": "training",
+      "event_date": "2026-03-28",
+      "event_time": "14:00",
+      "all_day": false
+    }
+  ],
+  "payroll": [
+    {
+      "id": 1,
+      "employee_id": 1,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 150000,
+      "allowances": 30000,
+      "deductions": 33000,
+      "net_salary": 147000,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 2,
+      "employee_id": 1,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 150000,
+      "allowances": 30000,
+      "deductions": 33000,
+      "net_salary": 147000,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 3,
+      "employee_id": 2,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 95000,
+      "allowances": 19000,
+      "deductions": 20900,
+      "net_salary": 93100,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 4,
+      "employee_id": 2,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 95000,
+      "allowances": 19000,
+      "deductions": 20900,
+      "net_salary": 93100,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 5,
+      "employee_id": 3,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 120000,
+      "allowances": 24000,
+      "deductions": 26400,
+      "net_salary": 117600,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 6,
+      "employee_id": 3,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 120000,
+      "allowances": 24000,
+      "deductions": 26400,
+      "net_salary": 117600,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 7,
+      "employee_id": 4,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 85000,
+      "allowances": 17000,
+      "deductions": 18700,
+      "net_salary": 83300,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 8,
+      "employee_id": 4,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 85000,
+      "allowances": 17000,
+      "deductions": 18700,
+      "net_salary": 83300,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 9,
+      "employee_id": 5,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 75000,
+      "allowances": 15000,
+      "deductions": 16500,
+      "net_salary": 73500,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 10,
+      "employee_id": 5,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 75000,
+      "allowances": 15000,
+      "deductions": 16500,
+      "net_salary": 73500,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 11,
+      "employee_id": 6,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 90000,
+      "allowances": 18000,
+      "deductions": 19800,
+      "net_salary": 88200,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 12,
+      "employee_id": 6,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 90000,
+      "allowances": 18000,
+      "deductions": 19800,
+      "net_salary": 88200,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 13,
+      "employee_id": 7,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 85000,
+      "allowances": 17000,
+      "deductions": 18700,
+      "net_salary": 83300,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 14,
+      "employee_id": 7,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 85000,
+      "allowances": 17000,
+      "deductions": 18700,
+      "net_salary": 83300,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 15,
+      "employee_id": 8,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 100000,
+      "allowances": 20000,
+      "deductions": 22000,
+      "net_salary": 98000,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 16,
+      "employee_id": 8,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 100000,
+      "allowances": 20000,
+      "deductions": 22000,
+      "net_salary": 98000,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 17,
+      "employee_id": 9,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 55000,
+      "allowances": 11000,
+      "deductions": 12100,
+      "net_salary": 53900,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 18,
+      "employee_id": 9,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 55000,
+      "allowances": 11000,
+      "deductions": 12100,
+      "net_salary": 53900,
+      "status": "pending",
+      "processed_date": null
+    },
+    {
+      "id": 19,
+      "employee_id": 10,
+      "month": 2,
+      "year": 2026,
+      "basic_salary": 60000,
+      "allowances": 12000,
+      "deductions": 13200,
+      "net_salary": 58800,
+      "status": "completed",
+      "processed_date": "2026-02-28"
+    },
+    {
+      "id": 20,
+      "employee_id": 10,
+      "month": 3,
+      "year": 2026,
+      "basic_salary": 60000,
+      "allowances": 12000,
+      "deductions": 13200,
+      "net_salary": 58800,
+      "status": "pending",
+      "processed_date": null
+    }
+  ],
+  "payroll_settings": {
+    "pay_day": 28,
+    "pay_frequency": "monthly",
+    "currency": "INR",
+    "tax_deduction": 20,
+    "pf_percentage": 12,
+    "esi_percentage": 1.75,
+    "professional_tax": 200,
+    "overtime_rate": 1.5
+  },
+  "notification_settings": {
+    "email_notifications": true,
+    "leave_request_notification": true,
+    "leave_approval_notification": true,
+    "birthday_notification": true,
+    "payroll_notification": true,
+    "attendance_reminder": true,
+    "system_updates": false
+  },
+  "system_settings": {
+    "company_name": "Dream Bot",
+    "company_address": "Tech Park, Bangalore, India",
+    "company_email": "hr@dreambot.com",
+    "company_phone": "+91 80 1234 5678",
+    "timezone": "Asia/Kolkata",
+    "date_format": "DD-MM-YYYY",
+    "min_password_length": 8,
+    "password_max_age": 90,
+    "require_uppercase": true,
+    "require_lowercase": true,
+    "require_numbers": true,
+    "require_special_chars": true,
+    "session_timeout": 480,
+    "two_factor_auth": false,
+    "single_sign_on": false,
+    "ip_restriction": false,
+    "allowed_ips": []
+  },
+  "working_hours": [
+    {
+      "id": 1,
+      "day_of_week": "Monday",
+      "is_enabled": true,
+      "start_time": "09:00",
+      "end_time": "18:00"
+    },
+    {
+      "id": 2,
+      "day_of_week": "Tuesday",
+      "is_enabled": true,
+      "start_time": "09:00",
+      "end_time": "18:00"
+    },
+    {
+      "id": 3,
+      "day_of_week": "Wednesday",
+      "is_enabled": true,
+      "start_time": "09:00",
+      "end_time": "18:00"
+    },
+    {
+      "id": 4,
+      "day_of_week": "Thursday",
+      "is_enabled": true,
+      "start_time": "09:00",
+      "end_time": "18:00"
+    },
+    {
+      "id": 5,
+      "day_of_week": "Friday",
+      "is_enabled": true,
+      "start_time": "09:00",
+      "end_time": "18:00"
+    },
+    {
+      "id": 6,
+      "day_of_week": "Saturday",
+      "is_enabled": false,
+      "start_time": "10:00",
+      "end_time": "14:00"
+    },
+    {
+      "id": 7,
+      "day_of_week": "Sunday",
+      "is_enabled": false,
+      "start_time": "00:00",
+      "end_time": "00:00"
+    }
+  ],
+  "security_settings": {
+    "password_history": 3,
+    "ip_whitelist_enabled": false,
+    "password_require_lowercase": true,
+    "password_require_special": false,
+    "password_max_age": 90,
+    "session_timeout": 480,
+    "password_require_uppercase": true,
+    "single_sign_on": false,
+    "login_attempts_limit": 5,
+    "ip_whitelist": "",
+    "password_require_numbers": true,
+    "two_factor_enabled": false,
+    "password_min_length": 8,
+    "lockout_duration": 30
+  }
+}

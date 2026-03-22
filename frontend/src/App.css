@@ -1,0 +1,190 @@
+/* Theme CSS Variables */
+:root {
+  /* Light mode (default) */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+  --accent-blue: #1e40af;
+  --accent-blue-light: #dbeafe;
+  --accent-purple: #7c3aed;
+  --accent-purple-light: #f3e8ff;
+  --success: #16a34a;
+  --success-light: #dcfce7;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --header-bg: #ffffff;
+  --sidebar-bg: #0f172a;
+  --card-bg: #ffffff;
+  --modal-overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #334155;
+  --border-light: #1e293b;
+  --accent-blue: #3b82f6;
+  --accent-blue-light: #1e3a5f;
+  --accent-purple: #a78bfa;
+  --accent-purple-light: #2e1065;
+  --success: #22c55e;
+  --success-light: #14532d;
+  --warning: #fbbf24;
+  --warning-light: #422006;
+  --danger: #ef4444;
+  --danger-light: #450a0a;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+  --header-bg: #1e293b;
+  --sidebar-bg: #020617;
+  --card-bg: #1e293b;
+  --modal-overlay: rgba(0, 0, 0, 0.7);
+}
+
+/* Apply theme variables */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* Dark mode specific overrides */
+[data-theme="dark"] .profile-header-card,
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .stats-card {
+  background: var(--card-bg);
+}
+
+[data-theme="dark"] .profile-header-info h1,
+[data-theme="dark"] .profile-card .card-header h2 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-role,
+[data-theme="dark"] .info-item label,
+[data-theme="dark"] .stat-label {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .info-item span,
+[data-theme="dark"] .leave-balance,
+[data-theme="dark"] .stat-value {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-card .card-header {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .info-item input,
+[data-theme="dark"] .info-item select {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .stat-item {
+  border-right-color: var(--border-color);
+}
+
+/* Dashboard cards dark mode */
+[data-theme="dark"] .dashboard-page .stat-card,
+[data-theme="dark"] .dashboard-page .card {
+  background: var(--card-bg);
+}
+
+/* General content dark mode */
+[data-theme="dark"] .page-header h1 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] table {
+  background: var(--card-bg);
+}
+
+[data-theme="dark"] th {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] td {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] tr:hover {
+  background: var(--bg-tertiary);
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Loading Screen */
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  gap: 16px;
+}
+
+.loading-screen p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.loading-spinner-large {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
