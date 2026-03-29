@@ -31,6 +31,7 @@ const Organization = () => {
   const [editMode, setEditMode] = useState(false);
   const [draggedEmployee, setDraggedEmployee] = useState(null);
   const [dragOverDept, setDragOverDept] = useState(null);
+  const [dragOverZone, setDragOverZone] = useState(null);
   const [showAddDeptModal, setShowAddDeptModal] = useState(false);
   const [newDeptName, setNewDeptName] = useState('');
   const [newDeptDescription, setNewDeptDescription] = useState('');
@@ -133,27 +134,71 @@ const Organization = () => {
     e.target.classList.remove('dragging');
     setDraggedEmployee(null);
     setDragOverDept(null);
+    setDragOverZone(null);
   };
 
-  const handleDragOver = (e, deptId) => {
+  const handleDragOverZone = (e, deptId, zone) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
     setDragOverDept(deptId);
+    setDragOverZone(zone);
   };
 
-  const handleDragLeave = (e) => {
-    setDragOverDept(null);
+  const handleDragLeaveZone = (e) => {
+    if (e.currentTarget && !e.currentTarget.contains(e.relatedTarget)) {
+      setDragOverDept(null);
+      setDragOverZone(null);
+    }
   };
 
-  const handleDrop = async (e, targetDeptId) => {
+  // Drop on Department Head zone → set as department head
+  const handleDropAsHead = async (e, targetDeptId) => {
     e.preventDefault();
+    e.stopPropagation();
     setDragOverDept(null);
-    
-    if (!draggedEmployee || draggedEmployee.sourceDeptId === targetDeptId) {
+    setDragOverZone(null);
+
+    if (!draggedEmployee) {
       return;
     }
 
-    // Find target department head
+    const targetDept = departments.find(d => d.id === targetDeptId);
+
+    try {
+      const response = await fetch(`http://localhost:5000/api/departments/${targetDeptId}/set-head`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ employee_id: draggedEmployee.id })
+      });
+
+      if (response.ok) {
+        setTransferMessage(`${draggedEmployee.name} is now head of ${targetDept.name}`);
+        setTimeout(() => setTransferMessage(''), 3000);
+        fetchOrgStructure();
+      } else {
+        const error = await response.json();
+        alert(error.error || 'Failed to set as department head');
+      }
+    } catch (error) {
+      console.error('Error setting department head:', error);
+      alert('Failed to set as department head');
+    }
+
+    setDraggedEmployee(null);
+  };
+
+  // Drop on Team Members zone → transfer as regular member
+  const handleDrop = async (e, targetDeptId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragOverDept(null);
+    setDragOverZone(null);
+    
+    if (!draggedEmployee || draggedEmployee.sourceDeptId === targetDeptId) {
+      setDraggedEmployee(null);
+      return;
+    }
+
     const targetDept = departments.find(d => d.id === targetDeptId);
     const newReportsTo = targetDept?.head?.id || null;
 
@@ -170,7 +215,7 @@ const Organization = () => {
       if (response.ok) {
         setTransferMessage(`${draggedEmployee.name} transferred to ${targetDept.name}`);
         setTimeout(() => setTransferMessage(''), 3000);
-        fetchOrgStructure(); // Refresh data
+        fetchOrgStructure();
       } else {
         const error = await response.json();
         alert(error.error || 'Transfer failed');
@@ -389,7 +434,7 @@ const Organization = () => {
       {editMode && isAdmin() && (
         <div className="edit-mode-banner">
           <GripVertical size={20} />
-          <span><strong>Edit Mode Active:</strong> Drag and drop employees between departments to reassign them. Their reporting manager will change to the new department head.</span>
+          <span><strong>Edit Mode Active:</strong> Drag employees to the <strong>Department Head</strong> section to set as head, or to the <strong>Team Members</strong> section to transfer as a member.</span>
         </div>
       )}
 
@@ -606,9 +651,6 @@ const Organization = () => {
           <div 
             className={`department-card ${editMode ? 'edit-mode' : ''} ${dragOverDept === dept.id ? 'drag-over' : ''}`}
             key={index}
-            onDragOver={(e) => editMode && handleDragOver(e, dept.id)}
-            onDragLeave={handleDragLeave}
-            onDrop={(e) => editMode && handleDrop(e, dept.id)}
           >
             <div className="department-card-header">
               <div className={`dept-icon ${getDepartmentColor(dept.name)}`}>
@@ -618,15 +660,20 @@ const Organization = () => {
                 <h3>{dept.name}</h3>
                 <span className="member-count">{dept.employeeCount} members</span>
               </div>
-              {editMode && (
-                <div className="dept-edit-badge">
-                  <ArrowRight size={16} />
-                  Drop here
-                </div>
-              )}
+
             </div>
             
-            <div className={`department-head-section ${!dept.head ? 'no-head' : ''}`}>
+            <div 
+              className={`department-head-section ${!dept.head ? 'no-head' : ''} ${editMode && dragOverDept === dept.id && dragOverZone === 'head' ? 'drop-zone-active' : ''}`}
+              onDragOver={(e) => editMode && handleDragOverZone(e, dept.id, 'head')}
+              onDragLeave={handleDragLeaveZone}
+              onDrop={(e) => editMode && handleDropAsHead(e, dept.id)}
+            >
+              {editMode && dragOverDept === dept.id && dragOverZone === 'head' && (
+                <div className="drop-zone-indicator head">
+                  <Crown size={14} /> Drop to set as Department Head
+                </div>
+              )}
               <div className="head-label-row">
                 <span className="head-label">Department Head</span>
                 {editMode && (
@@ -662,7 +709,17 @@ const Organization = () => {
               )}
             </div>
 
-            <div className="department-members">
+            <div 
+              className={`department-members ${editMode && dragOverDept === dept.id && dragOverZone === 'members' ? 'drop-zone-active' : ''}`}
+              onDragOver={(e) => editMode && handleDragOverZone(e, dept.id, 'members')}
+              onDragLeave={handleDragLeaveZone}
+              onDrop={(e) => editMode && handleDrop(e, dept.id)}
+            >
+              {editMode && dragOverDept === dept.id && dragOverZone === 'members' && (
+                <div className="drop-zone-indicator member">
+                  <UserPlus size={14} /> Drop to add as Team Member
+                </div>
+              )}
               <span className="members-label">Team Members ({dept.employees.length})</span>
               <div className="members-list">
                 {dept.employees.length === 0 ? (

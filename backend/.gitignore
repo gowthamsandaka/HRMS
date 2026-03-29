@@ -1,0 +1,5 @@
+node_modules/
+.env
+hrms.db
+data.json
+data.json.bak

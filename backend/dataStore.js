@@ -1,12 +1,13 @@
-// In-memory data store with dummy data
-const fs = require('fs');
-const path = require('path');
+// MongoDB-backed data store for HRMS
+// Maintains the same store.data / store.save() / store.reset() interface
+// so server.js requires minimal changes (just awaiting initialization).
 
-const dataPath = path.join(__dirname, 'data.json');
+const { MongoClient } = require('mongodb');
 
-// Initialize with dummy data for Dream Bot company
+// ===================================================================
+// INITIAL SEED DATA
+// ===================================================================
 const initialData = {
-  // Predefined positions for the organization
   positions: [
     { id: 1, name: 'CEO', level: 1, department: null, description: 'Chief Executive Officer' },
     { id: 2, name: 'CTO', level: 2, department: 'Engineering', description: 'Chief Technology Officer' },
@@ -64,16 +65,16 @@ const initialData = {
     { id: 3, name: 'Employee', description: 'Basic access - Can view own profile, apply for leave, view attendance and payslip.', permissions: ['view_profile', 'apply_leave', 'view_attendance', 'view_payslip'] }
   ],
   users: [
-    { id: 1, employee_id: 1, username: 'rajesh.kumar', email: 'rajesh.kumar@dreambot.com', role_id: 1, status: 'active', last_login: '2026-03-21T08:30:00', created_at: '2022-01-10' },
-    { id: 2, employee_id: 2, username: 'priya.sharma', email: 'priya.sharma@dreambot.com', role_id: 2, status: 'active', last_login: '2026-03-21T09:00:00', created_at: '2022-03-15' },
-    { id: 3, employee_id: 3, username: 'amit.patel', email: 'amit.patel@dreambot.com', role_id: 2, status: 'active', last_login: '2026-03-20T10:15:00', created_at: '2022-02-01' },
-    { id: 4, employee_id: 4, username: 'sneha.reddy', email: 'sneha.reddy@dreambot.com', role_id: 1, status: 'active', last_login: '2026-03-21T08:45:00', created_at: '2022-04-20' },
-    { id: 5, employee_id: 5, username: 'vikram.singh', email: 'vikram.singh@dreambot.com', role_id: 3, status: 'active', last_login: '2026-03-21T09:30:00', created_at: '2023-01-05' },
-    { id: 6, employee_id: 6, username: 'ananya.gupta', email: 'ananya.gupta@dreambot.com', role_id: 2, status: 'active', last_login: '2026-03-20T14:00:00', created_at: '2022-06-10' },
-    { id: 7, employee_id: 7, username: 'karthik.iyer', email: 'karthik.iyer@dreambot.com', role_id: 3, status: 'active', last_login: '2026-03-21T08:00:00', created_at: '2023-03-01' },
-    { id: 8, employee_id: 8, username: 'meera.nair', email: 'meera.nair@dreambot.com', role_id: 2, status: 'active', last_login: '2026-03-19T16:30:00', created_at: '2022-08-15' },
-    { id: 9, employee_id: 9, username: 'arjun.menon', email: 'arjun.menon@dreambot.com', role_id: 3, status: 'active', last_login: '2026-03-21T09:15:00', created_at: '2024-01-10' },
-    { id: 10, employee_id: 10, username: 'divya.krishnan', email: 'divya.krishnan@dreambot.com', role_id: 3, status: 'inactive', last_login: '2026-03-15T11:00:00', created_at: '2024-06-01' }
+    { id: 1, employee_id: 1, username: 'rajesh.kumar', email: 'rajesh.kumar@dreambot.com', password: 'password123', role_id: 1, status: 'active', last_login: '2026-03-21T08:30:00', created_at: '2022-01-10' },
+    { id: 2, employee_id: 2, username: 'priya.sharma', email: 'priya.sharma@dreambot.com', password: 'password123', role_id: 2, status: 'active', last_login: '2026-03-21T09:00:00', created_at: '2022-03-15' },
+    { id: 3, employee_id: 3, username: 'amit.patel', email: 'amit.patel@dreambot.com', password: 'password123', role_id: 2, status: 'active', last_login: '2026-03-20T10:15:00', created_at: '2022-02-01' },
+    { id: 4, employee_id: 4, username: 'sneha.reddy', email: 'sneha.reddy@dreambot.com', password: 'password123', role_id: 1, status: 'active', last_login: '2026-03-21T08:45:00', created_at: '2022-04-20' },
+    { id: 5, employee_id: 5, username: 'vikram.singh', email: 'vikram.singh@dreambot.com', password: 'password123', role_id: 3, status: 'active', last_login: '2026-03-21T09:30:00', created_at: '2023-01-05' },
+    { id: 6, employee_id: 6, username: 'ananya.gupta', email: 'ananya.gupta@dreambot.com', password: 'password123', role_id: 2, status: 'active', last_login: '2026-03-20T14:00:00', created_at: '2022-06-10' },
+    { id: 7, employee_id: 7, username: 'karthik.iyer', email: 'karthik.iyer@dreambot.com', password: 'password123', role_id: 3, status: 'active', last_login: '2026-03-21T08:00:00', created_at: '2023-03-01' },
+    { id: 8, employee_id: 8, username: 'meera.nair', email: 'meera.nair@dreambot.com', password: 'password123', role_id: 2, status: 'active', last_login: '2026-03-19T16:30:00', created_at: '2022-08-15' },
+    { id: 9, employee_id: 9, username: 'arjun.menon', email: 'arjun.menon@dreambot.com', password: 'password123', role_id: 3, status: 'active', last_login: '2026-03-21T09:15:00', created_at: '2024-01-10' },
+    { id: 10, employee_id: 10, username: 'divya.krishnan', email: 'divya.krishnan@dreambot.com', password: 'password123', role_id: 3, status: 'inactive', last_login: '2026-03-15T11:00:00', created_at: '2024-06-01' }
   ],
   leave_types: [
     { id: 1, name: 'Casual Leave', days_per_year: 12, color: 'blue', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 2, description: 'For personal matters' },
@@ -171,6 +172,10 @@ const initialData = {
   ]
 };
 
+// ===================================================================
+// DYNAMIC SEED DATA COMPUTATIONS (same as original)
+// ===================================================================
+
 // Initialize leave balances for all employees
 const currentYear = new Date().getFullYear();
 initialData.employees.forEach(emp => {
@@ -199,13 +204,8 @@ const attendanceData = [
   { employee_id: 9, check_in: '09:10', check_out: null, status: 'present', location: 'Remote' },
   { employee_id: 10, check_in: null, check_out: null, status: 'absent', location: null }
 ];
-
 attendanceData.forEach((att, idx) => {
-  initialData.attendance.push({
-    id: idx + 1,
-    ...att,
-    date: today
-  });
+  initialData.attendance.push({ id: idx + 1, ...att, date: today });
 });
 
 // Initialize activities
@@ -220,17 +220,12 @@ const activitiesData = [
   { employee_id: 8, activity_type: 'report', description: 'Meera Nair generated marketing report', status: 'success', created_at: new Date(now - 26 * 3600000).toISOString() },
   { employee_id: 1, activity_type: 'system', description: 'Rajesh Kumar updated system settings', status: 'success', created_at: new Date(now - 48 * 3600000).toISOString() }
 ];
-
 activitiesData.forEach((act, idx) => {
-  initialData.activities.push({
-    id: idx + 1,
-    ...act
-  });
+  initialData.activities.push({ id: idx + 1, ...act });
 });
 
 // Initialize payroll using employee salaries
 let payrollId = 1;
-
 initialData.employees.forEach(emp => {
   const salary = emp.salary || 50000;
   const allowances = salary * 0.2;
@@ -238,63 +233,196 @@ initialData.employees.forEach(emp => {
   const tax = salary * 0.1;
   const deductions = pf + tax;
   const netSalary = salary + allowances - deductions;
-  
+
   // February payroll (completed)
   initialData.payroll.push({
-    id: payrollId++,
-    employee_id: emp.id,
-    month: 2,
-    year: 2026,
-    basic_salary: salary,
-    allowances,
-    deductions,
-    net_salary: netSalary,
-    status: 'completed',
-    processed_date: '2026-02-28'
+    id: payrollId++, employee_id: emp.id, month: 2, year: 2026,
+    basic_salary: salary, allowances, deductions, net_salary: netSalary,
+    status: 'completed', processed_date: '2026-02-28'
   });
-  
   // March payroll (pending)
   initialData.payroll.push({
-    id: payrollId++,
-    employee_id: emp.id,
-    month: 3,
-    year: 2026,
-    basic_salary: salary,
-    allowances,
-    deductions,
-    net_salary: netSalary,
-    status: 'pending',
-    processed_date: null
+    id: payrollId++, employee_id: emp.id, month: 3, year: 2026,
+    basic_salary: salary, allowances, deductions, net_salary: netSalary,
+    status: 'pending', processed_date: null
   });
 });
 
-// Data store class
+// ===================================================================
+// COLLECTION NAMES (maps to MongoDB collections)
+// ===================================================================
+const COLLECTIONS = [
+  'positions', 'departments', 'employees', 'roles', 'users',
+  'leave_types', 'leave_requests', 'leave_balances',
+  'attendance', 'activities', 'notifications', 'faqs',
+  'events', 'payroll', 'working_hours'
+];
+
+const SETTINGS_KEYS = ['payroll_settings', 'notification_settings', 'system_settings', 'security_settings'];
+
+// ===================================================================
+// DATA STORE CLASS — MongoDB-backed, same interface as before
+// ===================================================================
 class DataStore {
   constructor() {
-    this.data = this.load();
+    this.client = null;
+    this.db = null;
+    this.data = {};
+    this._initialized = false;
+    this._savePromise = Promise.resolve(); // Serialization queue for saves
   }
 
-  load() {
-    try {
-      if (fs.existsSync(dataPath)) {
-        const fileData = fs.readFileSync(dataPath, 'utf8');
-        return JSON.parse(fileData);
-      }
-    } catch (error) {
-      console.log('Creating new data store...');
+  // ------ Connect to MongoDB and load data ------
+  async init() {
+    if (this._initialized) return this;
+
+    const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/hrms';
+
+    this.client = new MongoClient(uri);
+    await this.client.connect();
+    this.db = this.client.db(); // uses DB name from the URI
+
+    console.log(`MongoDB connected: ${this.db.databaseName}`);
+
+    // Create unique indexes on 'id' field for every collection to prevent duplicates
+    for (const name of COLLECTIONS) {
+      await this.db.collection(name).createIndex({ id: 1 }, { unique: true }).catch(() => {});
     }
-    // Return a deep copy of initial data
-    return JSON.parse(JSON.stringify(initialData));
+
+    // Load data from MongoDB (or seed if empty)
+    await this._load();
+    this._initialized = true;
+
+    // Ensure DB is closed cleanly on process exit
+    process.on('SIGINT', async () => {
+      await this.client.close();
+      process.exit(0);
+    });
+    process.on('SIGTERM', async () => {
+      await this.client.close();
+      process.exit(0);
+    });
+
+    return this;
   }
 
+  // ------ Check if DB has data ------
+  async _isEmpty() {
+    const count = await this.db.collection('positions').countDocuments();
+    return count === 0;
+  }
+
+  // ------ Load all data from MongoDB into memory ------
+  async _load() {
+    const empty = await this._isEmpty();
+    if (empty) {
+      console.log('Seeding MongoDB with initial data...');
+      await this._seedFromData(initialData);
+    }
+    await this._loadAll();
+  }
+
+  // ------ Load all collections into the JS data object ------
+  async _loadAll() {
+    for (const name of COLLECTIONS) {
+      const docs = await this.db.collection(name).find({}).toArray();
+      // Strip MongoDB _id from the objects so they match the original shape
+      this.data[name] = docs.map(doc => {
+        const { _id, ...rest } = doc;
+        return rest;
+      });
+    }
+    for (const key of SETTINGS_KEYS) {
+      this.data[key] = await this._loadSetting(key);
+    }
+  }
+
+  // ------ Load a settings value ------
+  async _loadSetting(key) {
+    const doc = await this.db.collection('settings').findOne({ _key: key });
+    if (doc) return doc.value;
+    return initialData[key] || {};
+  }
+
+  // ------ Save all in-memory data to MongoDB ------
+  // Serialized: queues saves so only one runs at a time, preventing race conditions
   save() {
-    fs.writeFileSync(dataPath, JSON.stringify(this.data, null, 2));
+    this._savePromise = this._savePromise
+      .then(() => this._saveAsync())
+      .catch(err => console.error('MongoDB save error:', err));
   }
 
-  reset() {
-    this.data = JSON.parse(JSON.stringify(initialData));
-    this.save();
+  async _saveAsync() {
+    for (const name of COLLECTIONS) {
+      const col = this.db.collection(name);
+      const rows = this.data[name] || [];
+
+      if (rows.length > 0) {
+        // Delete documents whose id is NOT in the current in-memory data
+        const currentIds = rows.map(r => r.id);
+        await col.deleteMany({ id: { $nin: currentIds } });
+
+        // Upsert each document by its id — prevents duplicates
+        const bulkOps = rows.map(r => {
+          const { _id, ...doc } = r;
+          return {
+            replaceOne: {
+              filter: { id: doc.id },
+              replacement: doc,
+              upsert: true
+            }
+          };
+        });
+        await col.bulkWrite(bulkOps);
+      } else {
+        await col.deleteMany({});
+      }
+    }
+    for (const key of SETTINGS_KEYS) {
+      if (this.data[key] !== undefined) {
+        await this.db.collection('settings').updateOne(
+          { _key: key },
+          { $set: { _key: key, value: this.data[key] } },
+          { upsert: true }
+        );
+      }
+    }
+  }
+
+  // ------ Seed the database from a data object ------
+  async _seedFromData(data) {
+    for (const name of COLLECTIONS) {
+      const rows = data[name];
+      if (rows && rows.length > 0) {
+        const docs = rows.map(r => ({ ...r }));
+        await this.db.collection(name).insertMany(docs);
+      }
+    }
+    for (const key of SETTINGS_KEYS) {
+      if (data[key]) {
+        await this.db.collection('settings').updateOne(
+          { _key: key },
+          { $set: { _key: key, value: data[key] } },
+          { upsert: true }
+        );
+      }
+    }
+  }
+
+  // ------ Reset to initial seed data ------
+  async reset() {
+    // Wait for any pending saves to finish before resetting
+    await this._savePromise;
+
+    for (const name of COLLECTIONS) {
+      await this.db.collection(name).deleteMany({});
+    }
+    await this.db.collection('settings').deleteMany({});
+    await this._seedFromData(initialData);
+    await this._loadAll();
   }
 }
 
-module.exports = new DataStore();
+// Export a singleton instance. Callers must await init() before use.
+const store = new DataStore();
+module.exports = store;

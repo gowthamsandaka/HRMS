@@ -43,6 +43,7 @@ const Employees = () => {
   const [editingEmployee, setEditingEmployee] = useState(null);
   const [viewingEmployee, setViewingEmployee] = useState(null);
   const [formError, setFormError] = useState('');
+  const [hierarchyWarning, setHierarchyWarning] = useState('');
 
   const [employeeForm, setEmployeeForm] = useState({
     name: '',
@@ -56,6 +57,7 @@ const Employees = () => {
     department: '',
     position: '',
     reports_to: '',
+    hierarchyRole: 'employee',
     salary: '',
     joiningDate: '',
     status: 'active',
@@ -230,6 +232,7 @@ const Employees = () => {
       department: '',
       position: '',
       reports_to: '',
+      hierarchyRole: 'employee',
       salary: '',
       joiningDate: new Date().toISOString().split('T')[0],
       status: 'active',
@@ -240,6 +243,7 @@ const Employees = () => {
       emergencyContactPhone: '',
       emergencyContactRelationship: ''
     });
+    setHierarchyWarning('');
     fetchManagers(); // Refresh managers list
     setShowModal(true);
   };
@@ -247,6 +251,13 @@ const Employees = () => {
   const handleEditEmployee = (employee) => {
     setEditingEmployee(employee);
     setFormError('');
+    // Determine hierarchy role from employee data
+    let hierarchyRole = 'employee';
+    if (!employee.reports_to && !employee.reporting_manager_id) {
+      hierarchyRole = 'top_hierarchy';
+    } else if (employee.is_department_head) {
+      hierarchyRole = 'department_head';
+    }
     setEmployeeForm({
       name: employee.name,
       email: employee.email,
@@ -259,6 +270,7 @@ const Employees = () => {
       department: employee.department || '',
       position: employee.position,
       reports_to: employee.reports_to || '',
+      hierarchyRole: hierarchyRole,
       salary: employee.salary.toString(),
       joiningDate: employee.joiningDate,
       status: employee.status,
@@ -269,6 +281,7 @@ const Employees = () => {
       emergencyContactPhone: employee.emergencyContactPhone || '',
       emergencyContactRelationship: employee.emergencyContactRelationship || ''
     });
+    setHierarchyWarning('');
     fetchManagers(employee.id); // Refresh managers excluding current employee
     setShowModal(true);
   };
@@ -278,7 +291,92 @@ const Employees = () => {
     setShowViewModal(true);
   };
 
-  // Handle reporting manager change - auto-populate department
+  // Shared: validate hierarchy combination (department + role)
+  const validateHierarchyCombination = async (dept, role) => {
+    setHierarchyWarning('');
+    if (role === 'employee' || !role) return;
+    // For department_head, only validate if department is set
+    if (role === 'department_head' && !dept) return;
+    try {
+      const excludeId = editingEmployee ? editingEmployee.id : '';
+      let url = `http://localhost:5000/api/hierarchy/validate?role=${role}`;
+      if (dept) url += `&department=${encodeURIComponent(dept)}`;
+      if (excludeId) url += `&exclude_id=${excludeId}`;
+      const response = await fetch(url);
+      const data = await response.json();
+      if (!data.valid && data.conflict) {
+        setHierarchyWarning(data.message);
+      }
+    } catch (error) {
+      console.error('Error validating hierarchy:', error);
+    }
+  };
+
+  // Shared: auto-assign reports_to based on department + role
+  const autoAssignReportsTo = async (deptName, role) => {
+    if (role === 'top_hierarchy' || !deptName) return;
+    try {
+      if (role === 'department_head') {
+        // Department head reports to CEO
+        const topEmps = managers.find(m => m.is_top_level);
+        setEmployeeForm(prev => ({
+          ...prev,
+          reports_to: topEmps ? topEmps.id.toString() : ''
+        }));
+        return;
+      }
+      // Regular employee - reports to dept head or CEO fallback
+      const excludeId = editingEmployee ? editingEmployee.id : '';
+      const response = await fetch(
+        `http://localhost:5000/api/departments/reporting-info/${encodeURIComponent(deptName)}${excludeId ? `?exclude_id=${excludeId}` : ''}`
+      );
+      const data = await response.json();
+      if (data.reporting_manager_id) {
+        setEmployeeForm(prev => ({
+          ...prev,
+          reports_to: data.reporting_manager_id.toString()
+        }));
+      }
+    } catch (error) {
+      console.error('Error auto-assigning reports to:', error);
+    }
+  };
+
+  // Handle department change - works regardless of whether role was chosen first
+  const handleDepartmentChange = async (deptName) => {
+    setHierarchyWarning('');
+    const currentRole = employeeForm.hierarchyRole;
+    if (!deptName) {
+      setEmployeeForm(prev => ({...prev, department: '', reports_to: ''}));
+      return;
+    }
+    setEmployeeForm(prev => ({...prev, department: deptName}));
+    if (currentRole === 'top_hierarchy') return;
+    await autoAssignReportsTo(deptName, currentRole);
+    await validateHierarchyCombination(deptName, currentRole);
+  };
+
+  // Handle hierarchy role change - works regardless of whether dept was chosen first
+  const handleHierarchyRoleChange = async (role) => {
+    setHierarchyWarning('');
+    const currentDept = employeeForm.department;
+    if (role === 'top_hierarchy') {
+      setEmployeeForm(prev => ({
+        ...prev,
+        hierarchyRole: role,
+        department: '',
+        reports_to: ''
+      }));
+      await validateHierarchyCombination('', role);
+      return;
+    }
+    setEmployeeForm(prev => ({...prev, hierarchyRole: role}));
+    if (currentDept) {
+      await autoAssignReportsTo(currentDept, role);
+      await validateHierarchyCombination(currentDept, role);
+    }
+  };
+
   // Handle reporting manager change - auto-populate department
   const handleReportsToChange = (managerId) => {
     if (managerId) {
@@ -336,6 +434,7 @@ const Employees = () => {
         role: employeeForm.position,
         position_id: selectedPosition ? selectedPosition.id : null,
         reports_to: employeeForm.reports_to ? parseInt(employeeForm.reports_to) : null,
+        hierarchy_role: employeeForm.hierarchyRole,
         salary: parseInt(employeeForm.salary),
         joining_date: employeeForm.joiningDate,
         status: employeeForm.status,
@@ -360,9 +459,20 @@ const Employees = () => {
           return;
         }
       } else {
-        await api.createEmployee(employeeData);
+        const response = await fetch(`http://localhost:5000/api/employees`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(employeeData)
+        });
+        
+        if (!response.ok) {
+          const errorData = await response.json();
+          setFormError(errorData.error || 'Failed to create employee');
+          return;
+        }
       }
       setFormError('');
+      setHierarchyWarning('');
       setShowModal(false);
       fetchEmployees();
     } catch (error) {
@@ -754,18 +864,18 @@ const Employees = () => {
                 <h3><Briefcase size={16} /> Employment Details</h3>
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Department {employeeForm.position !== 'CEO' && employeeForm.reports_to ? '*' : ''}</label>
+                    <label>Department *</label>
                     <select 
                       value={employeeForm.department}
-                      onChange={(e) => setEmployeeForm(prev => ({...prev, department: e.target.value}))}
-                      required={employeeForm.position !== 'CEO' && employeeForm.reports_to !== ''}
-                      disabled={employeeForm.position === 'CEO'}
+                      onChange={(e) => handleDepartmentChange(e.target.value)}
+                      required={employeeForm.hierarchyRole !== 'top_hierarchy'}
+                      disabled={employeeForm.hierarchyRole === 'top_hierarchy'}
                     >
-                      {employeeForm.position === 'CEO' ? (
+                      {employeeForm.hierarchyRole === 'top_hierarchy' ? (
                         <option value="">Top Level (No Department)</option>
                       ) : (
                         <>
-                          <option value="">{employeeForm.reports_to ? 'Select Department' : 'Top Level (No Department)'}</option>
+                          <option value="">Select Department</option>
                           {departments.map(dept => (
                             <option key={dept} value={dept}>{dept}</option>
                           ))}
@@ -777,18 +887,13 @@ const Employees = () => {
                     <label>Position *</label>
                     <select 
                       value={employeeForm.position}
-                      onChange={(e) => {
-                        const newPosition = e.target.value;
-                        // If position is CEO, clear department and reports_to
-                        if (newPosition === 'CEO') {
-                          setEmployeeForm(prev => ({...prev, position: newPosition, department: '', reports_to: ''}));
-                        } else {
-                          setEmployeeForm(prev => ({...prev, position: newPosition}));
-                        }
-                      }}
+                      onChange={(e) => setEmployeeForm(prev => ({...prev, position: e.target.value}))}
                       required
                     >
                       <option value="">Select Position</option>
+                      {employeeForm.position && !positions.some(p => p.name === employeeForm.position) && (
+                        <option value={employeeForm.position}>{employeeForm.position} (Custom)</option>
+                      )}
                       {positions.map(pos => (
                         <option key={pos.id} value={pos.name}>{pos.name}</option>
                       ))}
@@ -797,20 +902,54 @@ const Employees = () => {
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Reports To</label>
+                    <label>Reports To (Auto-assigned)</label>
                     <select 
                       value={employeeForm.reports_to}
                       onChange={(e) => handleReportsToChange(e.target.value)}
-                      disabled={employeeForm.position === 'CEO'}
+                      disabled={true}
                     >
-                      <option value="">No Manager (Top Level)</option>
-                      {managers.map(mgr => (
-                        <option key={mgr.id} value={mgr.id}>
-                          {mgr.name} - {mgr.role}{mgr.department_name ? ` (${mgr.department_name})` : ''}
-                        </option>
-                      ))}
+                      {employeeForm.hierarchyRole === 'top_hierarchy' ? (
+                        <option value="">No Manager (Top Hierarchy)</option>
+                      ) : !employeeForm.department ? (
+                        <option value="">Select a department first</option>
+                      ) : (
+                        <>
+                          <option value="">Select Manager</option>
+                          {managers.map(mgr => (
+                            <option key={mgr.id} value={mgr.id}>
+                              {mgr.name} - {mgr.role}{mgr.department_name ? ` (${mgr.department_name})` : ''}
+                            </option>
+                          ))}
+                        </>
+                      )}
                     </select>
                   </div>
+                  <div className="form-group">
+                    <label>Hierarchy Role *</label>
+                    <select 
+                      value={employeeForm.hierarchyRole}
+                      onChange={(e) => handleHierarchyRoleChange(e.target.value)}
+                      disabled={!employeeForm.department && employeeForm.hierarchyRole !== 'top_hierarchy'}
+                    >
+                      <option value="employee">Regular Employee</option>
+                      {employeeForm.department && (
+                        <option value="department_head">Department Head</option>
+                      )}
+                      <option value="top_hierarchy">Top Hierarchy (CEO)</option>
+                    </select>
+                  </div>
+                </div>
+                {hierarchyWarning && (
+                  <div className="form-warning" style={{
+                    background: '#fff3cd', border: '1px solid #ffc107', borderRadius: '8px',
+                    padding: '10px 14px', marginBottom: '16px', color: '#856404', fontSize: '13px',
+                    display: 'flex', alignItems: 'flex-start', gap: '8px'
+                  }}>
+                    <Info size={16} style={{marginTop: '1px', flexShrink: 0}} />
+                    <span>{hierarchyWarning}</span>
+                  </div>
+                )}
+                <div className="form-row">
                   <div className="form-group">
                     <label>Salary (Annual) *</label>
                     <input 
@@ -886,11 +1025,19 @@ const Employees = () => {
                 </div>
               </div>
 
+              {formError && (
+                <div className="form-error-message" style={{
+                  background: '#f8d7da', border: '1px solid #f5c6cb', borderRadius: '8px',
+                  padding: '10px 14px', marginBottom: '16px', color: '#721c24', fontSize: '13px'
+                }}>
+                  <span>⚠️ {formError}</span>
+                </div>
+              )}
               <div className="modal-actions">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
                   Cancel
                 </button>
-                <button type="submit" className="btn btn-primary">
+                <button type="submit" className="btn btn-primary" disabled={!!hierarchyWarning}>
                   {editingEmployee ? 'Save Changes' : 'Add Employee'}
                 </button>
               </div>
@@ -963,10 +1110,12 @@ const Employees = () => {
                   <div className="detail-item">
                     <span className="detail-label"><Shield size={14} /> Role Type</span>
                     <span className="detail-value">
-                      {viewingEmployee.is_department_head ? (
+                      {!viewingEmployee.reports_to && !viewingEmployee.reporting_manager_id ? (
+                        <span className="head-badge" style={{background: '#fef3c7', color: '#92400e'}}>Top Hierarchy (CEO)</span>
+                      ) : viewingEmployee.is_department_head ? (
                         <span className="head-badge">Department Head ({viewingEmployee.head_of_department})</span>
                       ) : (
-                        <span>Employee</span>
+                        <span>Regular Employee</span>
                       )}
                     </span>
                   </div>

@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const store = require('./dataStore');
@@ -839,24 +840,67 @@ app.post('/api/employees', (req, res) => {
     
     // DYNAMIC HIERARCHY LOGIC
     let autoAssignedAsHead = false;
-    if (department) {
+    const hierarchyRole = employeeData.hierarchy_role; // 'top_hierarchy', 'department_head', or 'employee'
+    delete employeeData.hierarchy_role; // Don't store in employee record
+    
+    if (hierarchyRole === 'top_hierarchy') {
+      // Validate no one else is top hierarchy
+      const existingTop = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive');
+      if (existingTop) {
+        return res.status(400).json({ 
+          error: `${existingTop.first_name} ${existingTop.last_name} is already the top-level hierarchy. Change their role first.` 
+        });
+      }
+      employeeData.reports_to = null;
+      employeeData.reporting_manager_id = null;
+      employeeData.department_id = null;
+      employeeData.department_name = null;
+    } else if (hierarchyRole === 'department_head' && department) {
+      // Validate no one else is head of this department
+      if (department.head_id) {
+        const existingHead = store.data.employees.find(e => e.id === department.head_id);
+        if (existingHead) {
+          return res.status(400).json({ 
+            error: `${existingHead.first_name} ${existingHead.last_name} is already the head of ${department.name}. Change their role first.` 
+          });
+        }
+      }
+      // Set as department head
+      department.head_id = newId;
+      autoAssignedAsHead = true;
+      // Department head reports to CEO/top-level
+      const topLevel = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive');
+      if (topLevel) {
+        employeeData.reports_to = topLevel.id;
+        employeeData.reporting_manager_id = topLevel.id;
+      }
+      console.log(`Assigned new employee as head of ${department.name}`);
+      
+      // Auto-reassign existing employees in this dept who report to CEO to the new head
+      if (topLevel) {
+        const employeesInDept = store.data.employees.filter(e => 
+          e.department_id === department.id && e.reports_to === topLevel.id && e.id !== newId
+        );
+        // We'll reassign them after the employee is created (below)
+      }
+    } else if (department) {
       const deptHeadId = department.head_id;
       const reportingTo = employeeData.reports_to;
       
-      // Check if reporting to CEO/top-level (someone with no reports_to)
-      const reportingManager = reportingTo ? store.data.employees.find(e => e.id === reportingTo) : null;
-      const isReportingToTopLevel = reportingManager && !reportingManager.reports_to;
-      
-      // If no department head AND reporting to top-level → become department head
-      if (!deptHeadId && isReportingToTopLevel) {
-        department.head_id = newId;
-        autoAssignedAsHead = true;
-        console.log(`Auto-assigned new employee as head of ${department.name}`);
-      }
-      // If department has a head AND no explicit reports_to set → auto-assign to department head
-      else if (deptHeadId && (!reportingTo || reportingTo === '')) {
+      // If department has a head → auto-assign to department head
+      if (deptHeadId && (!reportingTo || reportingTo === '')) {
         employeeData.reports_to = deptHeadId;
+        employeeData.reporting_manager_id = deptHeadId;
         console.log(`Auto-assigned new employee to report to department head`);
+      }
+      // If no department head → assign to CEO/top-level
+      else if (!deptHeadId && (!reportingTo || reportingTo === '')) {
+        const topLevel = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive');
+        if (topLevel) {
+          employeeData.reports_to = topLevel.id;
+          employeeData.reporting_manager_id = topLevel.id;
+          console.log(`No dept head, auto-assigned new employee to report to top-level`);
+        }
       }
     }
     
@@ -909,6 +953,35 @@ app.post('/api/employees', (req, res) => {
     
     store.data.activities.push(...activities);
     
+    // AUTO-REASSIGN: If new employee is a department head, reassign dept employees who report to CEO
+    if (autoAssignedAsHead && department) {
+      const topLevel = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive' && e.id !== newId);
+      if (topLevel) {
+        const employeesInDept = store.data.employees.filter(e => 
+          e.department_id === department.id && e.reports_to === topLevel.id && e.id !== newId
+        );
+        employeesInDept.forEach(emp => {
+          const empIndex = store.data.employees.findIndex(e => e.id === emp.id);
+          if (empIndex !== -1) {
+            store.data.employees[empIndex].reports_to = newId;
+            store.data.employees[empIndex].reporting_manager_id = newId;
+            console.log(`Reassigned ${emp.first_name} ${emp.last_name} from CEO to new dept head ${newEmployee.first_name}`);
+          }
+        });
+        if (employeesInDept.length > 0) {
+          const reassignActivity = {
+            id: Math.max(...store.data.activities.map(a => a.id), 0) + 1,
+            employee_id: newId,
+            activity_type: 'subordinates_reassigned',
+            description: `${employeesInDept.length} employee(s) in ${department.name} now report to ${newEmployee.first_name} ${newEmployee.last_name}`,
+            status: 'success',
+            created_at: new Date().toISOString()
+          };
+          store.data.activities.push(reassignActivity);
+        }
+      }
+    }
+    
     // AUTO-ALLOCATE LEAVE BALANCES for the new employee
     const currentYear = new Date().getFullYear();
     const maxBalanceId = Math.max(...store.data.leave_balances.map(b => b.id), 0);
@@ -949,12 +1022,105 @@ app.put('/api/employees/:id', (req, res) => {
     
     const updateData = { ...req.body };
     const currentEmployee = store.data.employees[index];
+    const hierarchyRole = updateData.hierarchy_role; // 'top_hierarchy', 'department_head', or 'employee'
+    delete updateData.hierarchy_role; // Don't store in employee record
     
     // If department_name is provided but no department_id, look up the ID
     if (updateData.department_name && !updateData.department_id) {
       const dept = store.data.departments.find(d => d.name === updateData.department_name);
       if (dept) {
         updateData.department_id = dept.id;
+      }
+    }
+    
+    // Handle hierarchy_role changes
+    if (hierarchyRole === 'top_hierarchy') {
+      // Validate no one else is top hierarchy
+      const existingTop = store.data.employees.find(e => 
+        !e.reports_to && e.status !== 'inactive' && e.id !== id
+      );
+      if (existingTop) {
+        return res.status(400).json({ 
+          error: `${existingTop.first_name} ${existingTop.last_name} (${existingTop.role}) is already the top-level hierarchy. Change their role first.` 
+        });
+      }
+      // Remove from any department head position
+      const wasHeadOf = store.data.departments.find(d => d.head_id === id);
+      if (wasHeadOf) {
+        wasHeadOf.head_id = null;
+      }
+      updateData.reports_to = null;
+      updateData.reporting_manager_id = null;
+      updateData.department_id = null;
+      updateData.department_name = null;
+    } else if (hierarchyRole === 'department_head') {
+      const newDeptId = updateData.department_id || currentEmployee.department_id;
+      const dept = newDeptId ? store.data.departments.find(d => d.id === newDeptId) : null;
+      if (dept) {
+        if (dept.head_id && dept.head_id !== id) {
+          const existingHead = store.data.employees.find(e => e.id === dept.head_id);
+          if (existingHead) {
+            return res.status(400).json({ 
+              error: `${existingHead.first_name} ${existingHead.last_name} is already the head of ${dept.name}. Change their role first.` 
+            });
+          }
+        }
+        // Remove from any other department head position
+        const wasHeadOf = store.data.departments.find(d => d.head_id === id && d.id !== dept.id);
+        if (wasHeadOf) {
+          wasHeadOf.head_id = null;
+        }
+        // Set as department head
+        dept.head_id = id;
+        // Department heads report to CEO
+        const topLevel = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive' && e.id !== id);
+        if (topLevel) {
+          updateData.reports_to = topLevel.id;
+          updateData.reporting_manager_id = topLevel.id;
+        }
+        
+        // Auto-reassign employees in this dept who report to CEO to this new head
+        if (topLevel) {
+          const employeesInDept = store.data.employees.filter(e => 
+            e.department_id === dept.id && e.reports_to === topLevel.id && e.id !== id
+          );
+          employeesInDept.forEach(emp => {
+            const empIdx = store.data.employees.findIndex(e => e.id === emp.id);
+            if (empIdx !== -1) {
+              store.data.employees[empIdx].reports_to = id;
+              store.data.employees[empIdx].reporting_manager_id = id;
+              console.log(`Reassigned ${emp.first_name} ${emp.last_name} from CEO to new dept head`);
+            }
+          });
+        }
+      }
+    } else if (hierarchyRole === 'employee') {
+      // Remove as department head if they were one
+      const wasHeadOf = store.data.departments.find(d => d.head_id === id);
+      if (wasHeadOf) {
+        wasHeadOf.head_id = null;
+        console.log(`Removed ${currentEmployee.first_name} as head of ${wasHeadOf.name} (changed to regular employee)`);
+        // Reassign subordinates in that dept to CEO
+        const topLevel = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive' && e.id !== id);
+        const subordinatesInDept = store.data.employees.filter(e => 
+          e.reporting_manager_id === id && e.department_id === wasHeadOf.id && e.id !== id
+        );
+        subordinatesInDept.forEach(sub => {
+          const subIdx = store.data.employees.findIndex(e => e.id === sub.id);
+          if (subIdx !== -1) {
+            store.data.employees[subIdx].reports_to = topLevel ? topLevel.id : null;
+            store.data.employees[subIdx].reporting_manager_id = topLevel ? topLevel.id : null;
+          }
+        });
+      }
+      // Was top-level (no reports_to) - now becoming regular employee, auto-assign to dept head or keep
+      if (!currentEmployee.reports_to) {
+        const newDeptId = updateData.department_id || currentEmployee.department_id;
+        const dept = newDeptId ? store.data.departments.find(d => d.id === newDeptId) : null;
+        if (dept && dept.head_id) {
+          updateData.reports_to = dept.head_id;
+          updateData.reporting_manager_id = dept.head_id;
+        }
       }
     }
     
@@ -1554,6 +1720,13 @@ app.post('/api/departments/:id/set-head', (req, res) => {
       }
       
       dept.head_id = employee_id;
+
+      // Department heads report to the top-level executive (CEO)
+      const topPerson = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive' && e.id !== employee_id);
+      if (topPerson) {
+        store.data.employees[empIndex].reports_to = topPerson.id;
+        store.data.employees[empIndex].reporting_manager_id = topPerson.id;
+      }
       
       // AUTO-PROMOTE: Update user role to Manager (role_id: 2) when becoming department head
       const userIndex = store.data.users.findIndex(u => u.employee_id === employee_id);
@@ -1672,6 +1845,34 @@ app.post('/api/employees/:id/transfer', (req, res) => {
     const oldDeptId = employee.department_id;
     const oldReportsTo = employee.reports_to;
     
+    // If employee was department head of old department, remove them as head
+    // and reassign their subordinates in that dept to the upper-level manager
+    const oldDept = store.data.departments.find(d => d.id === oldDeptId);
+    if (oldDept && oldDept.head_id === employeeId) {
+      oldDept.head_id = null;
+      console.log(`[Transfer] Removed ${employee.first_name} ${employee.last_name} as head of ${oldDept.name}`);
+      
+      // Reassign subordinates in old dept to whoever this employee reported to
+      const upperManager = employee.reports_to || null;
+      store.data.employees.forEach((emp, idx) => {
+        if (emp.reporting_manager_id === employeeId && emp.department_id === oldDeptId && emp.id !== employeeId) {
+          store.data.employees[idx].reports_to = upperManager;
+          store.data.employees[idx].reporting_manager_id = upperManager;
+          console.log(`[Transfer] Reassigned ${emp.first_name} ${emp.last_name} to manager ${upperManager}`);
+        }
+      });
+      
+      // Demote user role from Manager to Employee if no longer head of any dept
+      const stillHeadSomewhere = store.data.departments.some(d => d.head_id === employeeId);
+      if (!stillHeadSomewhere) {
+        const userIdx = store.data.users.findIndex(u => u.employee_id === employeeId);
+        if (userIdx !== -1 && store.data.users[userIdx].role_id === 2) {
+          store.data.users[userIdx].role_id = 3;
+          console.log(`[Transfer] Demoted ${employee.first_name} to Employee role (no longer dept head)`);
+        }
+      }
+    }
+    
     // Update employee's department
     employee.department_id = department_id;
     employee.department_name = department.name;
@@ -1685,6 +1886,15 @@ app.post('/api/employees/:id/transfer', (req, res) => {
       newManager = department.head_id;
     }
     
+    // SAFETY: Never allow reports_to to become null for non-CEO employees
+    // If no manager determined, default to the top-level executive
+    if (!newManager) {
+      const topPerson = store.data.employees.find(e => !e.reports_to && e.status !== 'inactive' && e.id !== employeeId);
+      if (topPerson) {
+        newManager = topPerson.id;
+      }
+    }
+
     // CRITICAL: Sync both reports_to and reporting_manager_id
     employee.reports_to = newManager;
     employee.reporting_manager_id = newManager;
@@ -1695,13 +1905,13 @@ app.post('/api/employees/:id/transfer', (req, res) => {
     store.save();
     
     // Add activity log
-    const oldDept = store.data.departments.find(d => d.id === oldDeptId);
+    const oldDeptForLog = store.data.departments.find(d => d.id === oldDeptId);
     const newManagerEmp = newManager ? store.data.employees.find(e => e.id === newManager) : null;
     const activity = {
       id: Math.max(...store.data.activities.map(a => a.id), 0) + 1,
       employee_id: employeeId,
       activity_type: 'department_transfer',
-      description: `${employee.first_name} ${employee.last_name} transferred from ${oldDept?.name || 'Unknown'} to ${department.name}. Now reports to ${newManagerEmp ? `${newManagerEmp.first_name} ${newManagerEmp.last_name}` : 'Top Level'}`,
+      description: `${employee.first_name} ${employee.last_name} transferred from ${oldDeptForLog?.name || 'Unknown'} to ${department.name}. Now reports to ${newManagerEmp ? `${newManagerEmp.first_name} ${newManagerEmp.last_name}` : 'Top Level'}`,
       status: 'success',
       created_at: new Date().toISOString()
     };
@@ -3135,6 +3345,100 @@ app.get('/api/positions', (req, res) => {
   }
 });
 
+// Get reporting manager info for a department (who should an employee report to)
+app.get('/api/departments/reporting-info/:departmentName', (req, res) => {
+  try {
+    const deptName = decodeURIComponent(req.params.departmentName);
+    const excludeId = req.query.exclude_id ? parseInt(req.query.exclude_id) : null;
+    const data = store.data;
+    
+    const dept = data.departments.find(d => d.name.toLowerCase() === deptName.toLowerCase());
+    if (!dept) {
+      return res.status(404).json({ error: 'Department not found' });
+    }
+    
+    // Find the CEO / top-level person (no reports_to, active)
+    const topLevel = data.employees.find(e => !e.reports_to && e.status !== 'inactive');
+    
+    if (dept.head_id && dept.head_id !== excludeId) {
+      // Department has a head - report to that head
+      const head = data.employees.find(e => e.id === dept.head_id);
+      if (head) {
+        return res.json({
+          reporting_manager_id: head.id,
+          reporting_manager_name: `${head.first_name} ${head.last_name}`,
+          reporting_manager_role: head.role,
+          department_has_head: true,
+          head_name: `${head.first_name} ${head.last_name}`
+        });
+      }
+    }
+    
+    // No department head - fall back to CEO/top-level
+    if (topLevel) {
+      return res.json({
+        reporting_manager_id: topLevel.id,
+        reporting_manager_name: `${topLevel.first_name} ${topLevel.last_name}`,
+        reporting_manager_role: topLevel.role,
+        department_has_head: false,
+        head_name: null
+      });
+    }
+    
+    res.json({ reporting_manager_id: null, department_has_head: false, head_name: null });
+  } catch (error) {
+    console.error('Error fetching reporting info:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// Validate hierarchy role assignment
+app.get('/api/hierarchy/validate', (req, res) => {
+  try {
+    const { role, department, exclude_id } = req.query;
+    const excludeId = exclude_id ? parseInt(exclude_id) : null;
+    const data = store.data;
+    
+    if (role === 'top_hierarchy') {
+      // Check if someone is already the top-level person (no reports_to, active)
+      const existing = data.employees.find(e => 
+        !e.reports_to && e.status !== 'inactive' && e.id !== excludeId
+      );
+      if (existing) {
+        return res.json({
+          valid: false,
+          conflict: true,
+          message: `${existing.first_name} ${existing.last_name} (${existing.role}) is already the top-level hierarchy. Change their hierarchy role first before assigning a new one.`
+        });
+      }
+      return res.json({ valid: true, conflict: false });
+    }
+    
+    if (role === 'department_head' && department) {
+      const dept = data.departments.find(d => d.name.toLowerCase() === department.toLowerCase());
+      if (!dept) {
+        return res.json({ valid: false, conflict: false, message: 'Department not found' });
+      }
+      if (dept.head_id && dept.head_id !== excludeId) {
+        const existing = data.employees.find(e => e.id === dept.head_id);
+        if (existing) {
+          return res.json({
+            valid: false,
+            conflict: true,
+            message: `${existing.first_name} ${existing.last_name} is already the head of ${dept.name}. Change their hierarchy role first before assigning a new head.`
+          });
+        }
+      }
+      return res.json({ valid: true, conflict: false });
+    }
+    
+    res.json({ valid: true, conflict: false });
+  } catch (error) {
+    console.error('Error validating hierarchy:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 // Get potential managers (only department heads and top-level executives)
 app.get('/api/managers', (req, res) => {
   try {
@@ -3490,9 +3794,14 @@ app.put('/api/profile/:id', (req, res) => {
   }
 });
 
-app.post('/api/reset', (req, res) => {
-  store.reset();
-  res.json({ message: 'Data reset successfully' });
+app.post('/api/reset', async (req, res) => {
+  try {
+    await store.reset();
+    res.json({ message: 'Data reset successfully' });
+  } catch (error) {
+    console.error('Error resetting data:', error);
+    res.status(500).json({ error: 'Failed to reset data' });
+  }
 });
 
 // Fix employees with missing department_id on startup
@@ -3613,10 +3922,15 @@ const syncRolesWithDepartmentHeads = () => {
   }
 };
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`HRMS Backend running on http://localhost:${PORT}`);
-  fixMissingDepartmentIds();
-  syncReportingFields();
-  syncRolesWithDepartmentHeads();
+// Start server (wait for MongoDB connection first)
+store.init().then(() => {
+  app.listen(PORT, () => {
+    console.log(`HRMS Backend running on http://localhost:${PORT}`);
+    fixMissingDepartmentIds();
+    syncReportingFields();
+    syncRolesWithDepartmentHeads();
+  });
+}).catch(err => {
+  console.error('Failed to connect to MongoDB:', err.message);
+  process.exit(1);
 });
