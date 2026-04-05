@@ -48,16 +48,126 @@ const initialData = {
     { id: 5, name: 'Marketing', description: 'Marketing, sales and brand management', head_id: 8 }
   ],
   employees: [
-    { id: 1, employee_id: 'DB001', first_name: 'Rajesh', last_name: 'Kumar', email: 'rajesh.kumar@dreambot.com', phone: '+919876543210', department_id: 1, position_id: 1, role: 'CEO', reports_to: null, status: 'active', joining_date: '2022-01-10', avatar_color: 'blue', salary: 150000 },
-    { id: 2, employee_id: 'DB002', first_name: 'Priya', last_name: 'Sharma', email: 'priya.sharma@dreambot.com', phone: '+919876543211', department_id: 1, position_id: 2, role: 'CTO', reports_to: 1, status: 'active', joining_date: '2022-03-15', avatar_color: 'purple', salary: 95000 },
-    { id: 3, employee_id: 'DB003', first_name: 'Amit', last_name: 'Patel', email: 'amit.patel@dreambot.com', phone: '+919876543212', department_id: 3, position_id: 7, role: 'Product Manager', reports_to: 1, status: 'active', joining_date: '2022-02-01', avatar_color: 'green', salary: 120000 },
-    { id: 4, employee_id: 'DB004', first_name: 'Sneha', last_name: 'Reddy', email: 'sneha.reddy@dreambot.com', phone: '+919876543213', department_id: 2, position_id: 8, role: 'HR Manager', reports_to: 1, status: 'active', joining_date: '2022-04-20', avatar_color: 'pink', salary: 85000 },
-    { id: 5, employee_id: 'DB005', first_name: 'Vikram', last_name: 'Singh', email: 'vikram.singh@dreambot.com', phone: '+919876543214', department_id: 1, position_id: 14, role: 'Full Stack Developer', reports_to: 2, status: 'active', joining_date: '2023-01-05', avatar_color: 'orange', salary: 75000 },
-    { id: 6, employee_id: 'DB006', first_name: 'Ananya', last_name: 'Gupta', email: 'ananya.gupta@dreambot.com', phone: '+919876543215', department_id: 4, position_id: 10, role: 'Lead Designer', reports_to: 1, status: 'active', joining_date: '2022-06-10', avatar_color: 'teal', salary: 90000 },
-    { id: 7, employee_id: 'DB007', first_name: 'Karthik', last_name: 'Iyer', email: 'karthik.iyer@dreambot.com', phone: '+919876543216', department_id: 1, position_id: 17, role: 'DevOps Engineer', reports_to: 2, status: 'active', joining_date: '2023-03-01', avatar_color: 'blue', salary: 85000 },
-    { id: 8, employee_id: 'DB008', first_name: 'Meera', last_name: 'Nair', email: 'meera.nair@dreambot.com', phone: '+919876543217', department_id: 5, position_id: 9, role: 'Marketing Head', reports_to: 1, status: 'active', joining_date: '2022-08-15', avatar_color: 'purple', salary: 100000 },
-    { id: 9, employee_id: 'DB009', first_name: 'Arjun', last_name: 'Menon', email: 'arjun.menon@dreambot.com', phone: '+919876543218', department_id: 1, position_id: 21, role: 'Junior Developer', reports_to: 2, status: 'active', joining_date: '2024-01-10', avatar_color: 'green', salary: 55000 },
-    { id: 10, employee_id: 'DB010', first_name: 'Divya', last_name: 'Krishnan', email: 'divya.krishnan@dreambot.com', phone: '+919876543219', department_id: 4, position_id: 19, role: 'UI Designer', reports_to: 6, status: 'active', joining_date: '2024-06-01', avatar_color: 'pink', salary: 60000 }
+    {
+      id: 1, employee_id: 'DB001', first_name: 'Rajesh', last_name: 'Kumar',
+      email: 'rajesh.kumar@dreambot.com', phone: '+919876543210',
+      department_id: 1, position_id: 1, role: 'CEO', reports_to: null,
+      status: 'active', joining_date: '2022-01-10', avatar_color: 'blue', salary: 150000,
+      gender: 'male', marital_status: 'married',
+      date_of_birth: '1978-05-14',
+      personal_email: 'rajesh.kumar.personal@gmail.com',
+      address: '42, MG Road, Indiranagar', city: 'Bangalore', state: 'Karnataka', zip_code: '560038', country: 'India',
+      blood_group: 'B+',
+      emergency_contact_name: 'Sunita Kumar', emergency_contact_phone: '+919845001234', emergency_contact_relationship: 'Wife'
+    },
+    {
+      id: 2, employee_id: 'DB002', first_name: 'Priya', last_name: 'Sharma',
+      email: 'priya.sharma@dreambot.com', phone: '+919876543211',
+      department_id: 1, position_id: 2, role: 'CTO', reports_to: 1,
+      status: 'active', joining_date: '2022-03-15', avatar_color: 'purple', salary: 95000,
+      gender: 'female', marital_status: 'married',
+      date_of_birth: '1985-09-22',
+      personal_email: 'priya.sharma.personal@gmail.com',
+      address: '15, Koramangala 4th Block', city: 'Bangalore', state: 'Karnataka', zip_code: '560034', country: 'India',
+      blood_group: 'A+',
+      emergency_contact_name: 'Rohit Sharma', emergency_contact_phone: '+919845002345', emergency_contact_relationship: 'Husband'
+    },
+    {
+      id: 3, employee_id: 'DB003', first_name: 'Amit', last_name: 'Patel',
+      email: 'amit.patel@dreambot.com', phone: '+919876543212',
+      department_id: 3, position_id: 7, role: 'Product Manager', reports_to: 1,
+      status: 'active', joining_date: '2022-02-01', avatar_color: 'green', salary: 120000,
+      gender: 'male', marital_status: 'married',
+      date_of_birth: '1982-03-08',
+      personal_email: 'amit.patel.personal@gmail.com',
+      address: '88, Satellite Road, Bodakdev', city: 'Ahmedabad', state: 'Gujarat', zip_code: '380015', country: 'India',
+      blood_group: 'O+',
+      emergency_contact_name: 'Neha Patel', emergency_contact_phone: '+919845003456', emergency_contact_relationship: 'Wife'
+    },
+    {
+      id: 4, employee_id: 'DB004', first_name: 'Sneha', last_name: 'Reddy',
+      email: 'sneha.reddy@dreambot.com', phone: '+919876543213',
+      department_id: 2, position_id: 8, role: 'HR Manager', reports_to: 1,
+      status: 'active', joining_date: '2022-04-20', avatar_color: 'pink', salary: 85000,
+      gender: 'female', marital_status: 'married',
+      date_of_birth: '1987-11-30',
+      personal_email: 'sneha.reddy.personal@gmail.com',
+      address: '7, Banjara Hills, Road No. 12', city: 'Hyderabad', state: 'Telangana', zip_code: '500034', country: 'India',
+      blood_group: 'AB+',
+      emergency_contact_name: 'Suresh Reddy', emergency_contact_phone: '+919845004567', emergency_contact_relationship: 'Husband'
+    },
+    {
+      id: 5, employee_id: 'DB005', first_name: 'Vikram', last_name: 'Singh',
+      email: 'vikram.singh@dreambot.com', phone: '+919876543214',
+      department_id: 1, position_id: 14, role: 'Full Stack Developer', reports_to: 2,
+      status: 'active', joining_date: '2023-01-05', avatar_color: 'orange', salary: 75000,
+      gender: 'male', marital_status: 'single',
+      date_of_birth: '1996-07-19',
+      personal_email: 'vikram.singh.personal@gmail.com',
+      address: '23, Sector 18, Noida', city: 'Noida', state: 'Uttar Pradesh', zip_code: '201301', country: 'India',
+      blood_group: 'B-',
+      emergency_contact_name: 'Harinder Singh', emergency_contact_phone: '+919845005678', emergency_contact_relationship: 'Father'
+    },
+    {
+      id: 6, employee_id: 'DB006', first_name: 'Ananya', last_name: 'Gupta',
+      email: 'ananya.gupta@dreambot.com', phone: '+919876543215',
+      department_id: 4, position_id: 10, role: 'Lead Designer', reports_to: 1,
+      status: 'active', joining_date: '2022-06-10', avatar_color: 'teal', salary: 90000,
+      gender: 'female', marital_status: 'single',
+      date_of_birth: '1993-02-25',
+      personal_email: 'ananya.gupta.personal@gmail.com',
+      address: '5, Defence Colony, Block B', city: 'New Delhi', state: 'Delhi', zip_code: '110024', country: 'India',
+      blood_group: 'A-',
+      emergency_contact_name: 'Rajeev Gupta', emergency_contact_phone: '+919845006789', emergency_contact_relationship: 'Father'
+    },
+    {
+      id: 7, employee_id: 'DB007', first_name: 'Karthik', last_name: 'Iyer',
+      email: 'karthik.iyer@dreambot.com', phone: '+919876543216',
+      department_id: 1, position_id: 17, role: 'DevOps Engineer', reports_to: 2,
+      status: 'active', joining_date: '2023-03-01', avatar_color: 'blue', salary: 85000,
+      gender: 'male', marital_status: 'married',
+      date_of_birth: '1990-12-05',
+      personal_email: 'karthik.iyer.personal@gmail.com',
+      address: '11, T. Nagar, Pondy Bazaar', city: 'Chennai', state: 'Tamil Nadu', zip_code: '600017', country: 'India',
+      blood_group: 'O-',
+      emergency_contact_name: 'Lakshmi Iyer', emergency_contact_phone: '+919845007890', emergency_contact_relationship: 'Wife'
+    },
+    {
+      id: 8, employee_id: 'DB008', first_name: 'Meera', last_name: 'Nair',
+      email: 'meera.nair@dreambot.com', phone: '+919876543217',
+      department_id: 5, position_id: 9, role: 'Marketing Head', reports_to: 1,
+      status: 'active', joining_date: '2022-08-15', avatar_color: 'purple', salary: 100000,
+      gender: 'female', marital_status: 'married',
+      date_of_birth: '1984-06-18',
+      personal_email: 'meera.nair.personal@gmail.com',
+      address: '3, Panampilly Nagar, MG Road', city: 'Kochi', state: 'Kerala', zip_code: '682036', country: 'India',
+      blood_group: 'B+',
+      emergency_contact_name: 'Arun Nair', emergency_contact_phone: '+919845008901', emergency_contact_relationship: 'Husband'
+    },
+    {
+      id: 9, employee_id: 'DB009', first_name: 'Arjun', last_name: 'Menon',
+      email: 'arjun.menon@dreambot.com', phone: '+919876543218',
+      department_id: 1, position_id: 21, role: 'Junior Developer', reports_to: 2,
+      status: 'active', joining_date: '2024-01-10', avatar_color: 'green', salary: 55000,
+      gender: 'male', marital_status: 'single',
+      date_of_birth: '2000-04-11',
+      personal_email: 'arjun.menon.personal@gmail.com',
+      address: '19, Jayanagar 9th Block', city: 'Bangalore', state: 'Karnataka', zip_code: '560069', country: 'India',
+      blood_group: 'AB-',
+      emergency_contact_name: 'Ravi Menon', emergency_contact_phone: '+919845009012', emergency_contact_relationship: 'Father'
+    },
+    {
+      id: 10, employee_id: 'DB010', first_name: 'Divya', last_name: 'Krishnan',
+      email: 'divya.krishnan@dreambot.com', phone: '+919876543219',
+      department_id: 4, position_id: 19, role: 'UI Designer', reports_to: 6,
+      status: 'active', joining_date: '2024-06-01', avatar_color: 'pink', salary: 60000,
+      gender: 'female', marital_status: 'single',
+      date_of_birth: '1999-08-27',
+      personal_email: 'divya.krishnan.personal@gmail.com',
+      address: '8, Anna Nagar, 3rd Street', city: 'Chennai', state: 'Tamil Nadu', zip_code: '600040', country: 'India',
+      blood_group: 'A+',
+      emergency_contact_name: 'Suresh Krishnan', emergency_contact_phone: '+919845010123', emergency_contact_relationship: 'Father'
+    }
   ],
   roles: [
     { id: 1, name: 'Admin', description: 'Full system access - Can manage all employees, departments, payroll, settings. CTO and HR have this role.', permissions: ['all'] },
@@ -77,14 +187,14 @@ const initialData = {
     { id: 10, employee_id: 10, username: 'divya.krishnan', email: 'divya.krishnan@dreambot.com', password: 'password123', role_id: 3, status: 'inactive', last_login: '2026-03-15T11:00:00', created_at: '2024-06-01' }
   ],
   leave_types: [
-    { id: 1, name: 'Casual Leave', days_per_year: 12, color: 'blue', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 2, description: 'For personal matters' },
-    { id: 2, name: 'Sick Leave', days_per_year: 10, color: 'green', carry_forward: true, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 0, requires_certificate: true, certificate_days: 3, description: 'Medical emergencies' },
-    { id: 3, name: 'Vacation Leave', days_per_year: 21, color: 'yellow', carry_forward: true, can_encash: true, encash_rate: 2500, max_encash_days: 10, requires_approval: true, min_days_advance: 7, description: 'Annual vacation - encashable up to 10 days' },
-    { id: 4, name: 'Personal Leave', days_per_year: 5, color: 'purple', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 1, description: 'Personal work' },
-    { id: 5, name: 'Maternity Leave', days_per_year: 180, color: 'pink', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 30, description: 'Maternity benefit - paid leave' },
-    { id: 6, name: 'Paternity Leave', days_per_year: 15, color: 'teal', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 7, description: 'Paternity benefit - paid leave' },
-    { id: 7, name: 'Compensatory Off', days_per_year: 0, color: 'orange', carry_forward: false, can_encash: true, encash_rate: 3000, max_encash_days: 5, requires_approval: true, min_days_advance: 1, description: 'For working extra hours/weekends - encashable' },
-    { id: 8, name: 'Earned Leave', days_per_year: 15, color: 'indigo', carry_forward: true, can_encash: true, encash_rate: 2000, max_encash_days: 15, requires_approval: true, min_days_advance: 3, description: 'Earned based on tenure - fully encashable' }
+    { id: 1, name: 'Casual Leave', days_per_year: 12, color: 'blue', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 2, description: 'For personal matters', gender_restriction: 'all', max_consecutive_days: 1, requires_attachment: false },
+    { id: 2, name: 'Sick Leave', days_per_year: 10, color: 'green', carry_forward: true, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 0, requires_certificate: true, certificate_days: 3, description: 'Medical emergencies - medical certificate required', gender_restriction: 'all', max_consecutive_days: 0, requires_attachment: true },
+    { id: 3, name: 'Vacation Leave', days_per_year: 21, color: 'yellow', carry_forward: true, can_encash: true, encash_rate: 2500, max_encash_days: 10, requires_approval: true, min_days_advance: 7, description: 'Annual vacation - encashable up to 10 days', gender_restriction: 'all', max_consecutive_days: 0, requires_attachment: false },
+    { id: 4, name: 'Personal Leave', days_per_year: 5, color: 'purple', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 1, description: 'Personal work', gender_restriction: 'all', max_consecutive_days: 0, requires_attachment: false },
+    { id: 5, name: 'Maternity Leave', days_per_year: 180, color: 'pink', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 30, description: 'Maternity benefit - paid leave for female employees', gender_restriction: 'female_only', max_consecutive_days: 0, requires_attachment: true },
+    { id: 6, name: 'Paternity Leave', days_per_year: 15, color: 'teal', carry_forward: false, can_encash: false, encash_rate: 0, requires_approval: true, min_days_advance: 7, description: 'Paternity benefit - paid leave for male employees', gender_restriction: 'male_only', max_consecutive_days: 0, requires_attachment: false },
+    { id: 7, name: 'Compensatory Off', days_per_year: 0, color: 'orange', carry_forward: false, can_encash: true, encash_rate: 3000, max_encash_days: 5, requires_approval: true, min_days_advance: 1, description: 'For working extra hours/weekends - encashable', gender_restriction: 'all', max_consecutive_days: 0, requires_attachment: false },
+    { id: 8, name: 'Earned Leave', days_per_year: 15, color: 'indigo', carry_forward: true, can_encash: true, encash_rate: 2000, max_encash_days: 15, requires_approval: true, min_days_advance: 3, description: 'Earned based on tenure - fully encashable', gender_restriction: 'all', max_consecutive_days: 0, requires_attachment: false }
   ],
   leave_requests: [
     { id: 1, employee_id: 5, leave_type_id: 3, start_date: '2026-03-25', end_date: '2026-03-28', days: 4, status: 'pending', reason: 'Family vacation to Kerala', applied_date: '2026-03-18' },

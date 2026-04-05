@@ -65,7 +65,10 @@ const SystemSettings = () => {
     maxCarryForward: 0,
     isPaid: true,
     requiresApproval: true,
-    color: '#3b82f6'
+    color: '#3b82f6',
+    genderRestriction: 'all',
+    maxConsecutiveDays: 0,
+    requiresAttachment: false
   });
 
   // Payroll Settings
@@ -155,14 +158,34 @@ const SystemSettings = () => {
         maxCarryForward: lt.max_carry_forward || lt.maxCarryForward || 0,
         isPaid: lt.is_paid !== undefined ? lt.is_paid : true,
         requiresApproval: lt.requires_approval !== undefined ? lt.requires_approval : true,
-        color: lt.color || '#3b82f6'
+        color: lt.color || '#3b82f6',
+        genderRestriction: lt.gender_restriction || 'all',
+        maxConsecutiveDays: lt.max_consecutive_days || 0,
+        requiresAttachment: lt.requires_attachment || false
       }));
       setLeaveTypes(transformed);
 
       // Fetch working hours
       try {
         const whData = await api.getWorkingHours();
-        if (whData) setWorkingHours(whData);
+        if (whData) {
+          // Transform array format [{day_of_week, is_enabled, start_time, end_time}]
+          // to object format {monday: {enabled, start, end}}
+          if (Array.isArray(whData)) {
+            const transformed = {};
+            whData.forEach(wh => {
+              const dayKey = wh.day_of_week.toLowerCase();
+              transformed[dayKey] = {
+                enabled: wh.is_enabled,
+                start: wh.start_time,
+                end: wh.end_time
+              };
+            });
+            setWorkingHours(transformed);
+          } else {
+            setWorkingHours(whData);
+          }
+        }
       } catch (e) { console.log('Working hours not configured'); }
 
       // Fetch payroll settings
@@ -260,7 +283,10 @@ const SystemSettings = () => {
       maxCarryForward: 0,
       isPaid: true,
       requiresApproval: true,
-      color: '#3b82f6'
+      color: '#3b82f6',
+      genderRestriction: 'all',
+      maxConsecutiveDays: 0,
+      requiresAttachment: false
     });
     setShowLeaveModal(true);
   };
@@ -275,7 +301,10 @@ const SystemSettings = () => {
       maxCarryForward: leave.maxCarryForward || 0,
       isPaid: leave.isPaid,
       requiresApproval: leave.requiresApproval,
-      color: leave.color || '#3b82f6'
+      color: leave.color || '#3b82f6',
+      genderRestriction: leave.genderRestriction || 'all',
+      maxConsecutiveDays: leave.maxConsecutiveDays || 0,
+      requiresAttachment: leave.requiresAttachment || false
     });
     setShowLeaveModal(true);
   };
@@ -308,7 +337,10 @@ const SystemSettings = () => {
         max_carry_forward: leaveForm.maxCarryForward,
         is_paid: leaveForm.isPaid,
         requires_approval: leaveForm.requiresApproval,
-        color: leaveForm.color
+        color: leaveForm.color,
+        gender_restriction: leaveForm.genderRestriction || 'all',
+        max_consecutive_days: leaveForm.maxConsecutiveDays || 0,
+        requires_attachment: leaveForm.requiresAttachment || false
       };
 
       if (editingLeave) {
@@ -643,6 +675,10 @@ const SystemSettings = () => {
                     <div className="leave-badges">
                       {leave.isPaid && <span className="badge badge-success">Paid</span>}
                       {leave.requiresApproval && <span className="badge badge-warning">Approval Required</span>}
+                      {leave.genderRestriction === 'female_only' && <span className="badge badge-pink">Female Only</span>}
+                      {leave.genderRestriction === 'male_only' && <span className="badge badge-teal">Male Only</span>}
+                      {leave.maxConsecutiveDays > 0 && <span className="badge badge-orange">Max {leave.maxConsecutiveDays} day{leave.maxConsecutiveDays > 1 ? 's' : ''} consecutive</span>}
+                      {leave.requiresAttachment && <span className="badge badge-red">Attachment Required</span>}
                     </div>
                   </div>
                 </div>
@@ -1367,6 +1403,41 @@ const SystemSettings = () => {
                     ))}
                   </div>
                 </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Applicable To (Gender)</label>
+                  <select
+                    value={leaveForm.genderRestriction}
+                    onChange={(e) => setLeaveForm(prev => ({...prev, genderRestriction: e.target.value}))}
+                  >
+                    <option value="all">All Employees</option>
+                    <option value="female_only">Female Employees Only</option>
+                    <option value="male_only">Male Employees Only</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>Max Consecutive Days <small style={{color:'#64748b'}}>(0 = no limit)</small></label>
+                  <input
+                    type="number"
+                    value={leaveForm.maxConsecutiveDays}
+                    onChange={(e) => setLeaveForm(prev => ({...prev, maxConsecutiveDays: parseInt(e.target.value) || 0}))}
+                    min="0"
+                    placeholder="0 = unlimited"
+                  />
+                </div>
+              </div>
+
+              <div className="form-row checkboxes">
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={leaveForm.requiresAttachment}
+                    onChange={(e) => setLeaveForm(prev => ({...prev, requiresAttachment: e.target.checked}))}
+                  />
+                  Require Document / Certificate Upload
+                </label>
               </div>
 
               <div className="form-row checkboxes">

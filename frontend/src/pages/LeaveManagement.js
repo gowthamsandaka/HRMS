@@ -55,6 +55,7 @@ const LeaveManagement = () => {
   });
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [leaveAttachment, setLeaveAttachment] = useState(null);
 
   const fetchData = useCallback(async () => {
     try {
@@ -164,15 +165,47 @@ const LeaveManagement = () => {
         return;
       }
 
-      const response = await fetch('http://localhost:5000/api/leave-requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...leaveForm,
-          employee_id: parseInt(leaveForm.employee_id),
-          leave_type_id: parseInt(leaveForm.leave_type_id)
-        })
-      });
+      // Check max consecutive days client-side for quick feedback
+      const selectedLeaveType = eligibleLeaveTypes.find(lt => lt.id === parseInt(leaveForm.leave_type_id));
+      if (selectedLeaveType?.max_consecutive_days > 0 && days > selectedLeaveType.max_consecutive_days) {
+        setFormError(`${selectedLeaveType.name} is limited to ${selectedLeaveType.max_consecutive_days} consecutive day(s) per request. You selected ${days} day(s).`);
+        setSubmitting(false);
+        return;
+      }
+
+      // Check attachment required
+      if (selectedLeaveType?.requires_attachment && !leaveAttachment) {
+        setFormError(`${selectedLeaveType.name} requires a supporting document. Please upload a PDF, JPG or PNG file.`);
+        setSubmitting(false);
+        return;
+      }
+
+      let response;
+      if (leaveAttachment) {
+        const formData = new FormData();
+        formData.append('employee_id', parseInt(leaveForm.employee_id));
+        formData.append('leave_type_id', parseInt(leaveForm.leave_type_id));
+        formData.append('start_date', leaveForm.start_date);
+        formData.append('end_date', leaveForm.end_date);
+        formData.append('reason', leaveForm.reason);
+        formData.append('half_day', leaveForm.half_day);
+        formData.append('half_day_type', leaveForm.half_day_type || 'first_half');
+        formData.append('attachment', leaveAttachment);
+        response = await fetch('http://localhost:5000/api/leave-requests', {
+          method: 'POST',
+          body: formData
+        });
+      } else {
+        response = await fetch('http://localhost:5000/api/leave-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...leaveForm,
+            employee_id: parseInt(leaveForm.employee_id),
+            leave_type_id: parseInt(leaveForm.leave_type_id)
+          })
+        });
+      }
 
       const data = await response.json();
 
@@ -192,6 +225,7 @@ const LeaveManagement = () => {
         half_day: false,
         half_day_type: 'first_half'
       });
+      setLeaveAttachment(null);
       fetchData();
     } catch (error) {
       setFormError('Network error. Please try again.');
@@ -496,6 +530,7 @@ const LeaveManagement = () => {
                   <th>Days</th>
                   <th>Reason</th>
                   <th>Applied On</th>
+                  <th>Attachment</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -541,6 +576,20 @@ const LeaveManagement = () => {
                         {request.reason?.substring(0, 40)}{request.reason?.length > 40 ? '...' : ''}
                       </td>
                       <td>{formatDate(request.applied_date)}</td>
+                      <td>
+                        {request.attachment_url ? (
+                          <a
+                            href={`http://localhost:5000${request.attachment_url}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{color:'#3b82f6',textDecoration:'underline',fontSize:'12px'}}
+                          >
+                            📎 View
+                          </a>
+                        ) : (
+                          <span style={{color:'#94a3b8',fontSize:'12px'}}>—</span>
+                        )}
+                      </td>
                       <td>
                         <span className={`status-badge ${request.status}`}>
                           {request.status === 'pending' && <Clock size={12} />}
@@ -745,6 +794,8 @@ const LeaveManagement = () => {
                             {lt.description}
                             {lt.can_encash && ` • Encashable at ${formatCurrency(lt.encash_rate)}/day`}
                             {lt.requires_certificate && ` • Medical certificate required for ${lt.certificate_days}+ days`}
+                            {lt.max_consecutive_days > 0 && ` • Max ${lt.max_consecutive_days} consecutive day(s) per request`}
+                            {lt.requires_attachment && ` • Document upload required (PDF/JPG/PNG)`}
                           </span>
                         </>
                       );
@@ -839,8 +890,38 @@ const LeaveManagement = () => {
                   required
                 />
               </div>
-              
-              <div className="modal-actions">
+
+              {/* Attachment upload - shown when required OR always optional */}
+              {leaveForm.leave_type_id && (() => {
+                const lt = eligibleLeaveTypes.find(t => t.id === parseInt(leaveForm.leave_type_id));
+                if (!lt) return null;
+                const isRequired = lt.requires_attachment;
+                return (
+                  <div className="form-group">
+                    <label>
+                      Supporting Document {isRequired ? <span style={{color:'#ef4444'}}>*</span> : <span style={{color:'#64748b'}}>(optional)</span>}
+                    </label>
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      onChange={(e) => setLeaveAttachment(e.target.files[0] || null)}
+                      required={isRequired}
+                      style={{padding:'6px 0'}}
+                    />
+                    <small style={{color:'#64748b',marginTop:'4px',display:'block'}}>
+                      Accepted: PDF, JPG, JPEG, PNG (max 5 MB)
+                      {isRequired && ' — This leave type requires a document to be uploaded.'}
+                    </small>
+                    {leaveAttachment && (
+                      <small style={{color:'#16a34a',marginTop:'4px',display:'block'}}>
+                        ✓ Selected: {leaveAttachment.name}
+                      </small>
+                    )}
+                  </div>
+                );
+              })()}
+
+              <div className="btn-group-right" style={{display:'flex',gap:'12px',justifyContent:'flex-end',marginTop:'16px'}}>
                 <button type="button" className="btn btn-secondary" onClick={() => setShowApplyModal(false)}>
                   Cancel
                 </button>

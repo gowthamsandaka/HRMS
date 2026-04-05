@@ -578,6 +578,26 @@
   color: #92400e;
 }
 
+.badge-pink {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.badge-teal {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+.badge-orange {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
 /* Toggle with value */
 .setting-toggle-row.with-value {
   padding: 16px 0;

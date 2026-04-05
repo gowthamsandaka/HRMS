@@ -789,9 +789,9 @@ const Employees = () => {
                       onChange={(e) => setEmployeeForm(prev => ({...prev, gender: e.target.value}))}
                     >
                       <option value="">Select Gender</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                      <option value="Other">Other</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
                     </select>
                   </div>
                 </div>
@@ -820,10 +820,10 @@ const Employees = () => {
                       onChange={(e) => setEmployeeForm(prev => ({...prev, maritalStatus: e.target.value}))}
                     >
                       <option value="">Select Status</option>
-                      <option value="Single">Single</option>
-                      <option value="Married">Married</option>
-                      <option value="Divorced">Divorced</option>
-                      <option value="Widowed">Widowed</option>
+                      <option value="single">Single</option>
+                      <option value="married">Married</option>
+                      <option value="divorced">Divorced</option>
+                      <option value="widowed">Widowed</option>
                     </select>
                   </div>
                 </div>
@@ -973,14 +973,30 @@ const Employees = () => {
                   </div>
                   <div className="form-group">
                     <label>Status</label>
-                    <select 
-                      value={employeeForm.status}
-                      onChange={(e) => setEmployeeForm(prev => ({...prev, status: e.target.value}))}
-                    >
-                      <option value="active">Active</option>
-                      <option value="onleave">On Leave</option>
-                      <option value="inactive">Inactive</option>
-                    </select>
+                    {employeeForm.status === 'inactive' ? (
+                      <select 
+                        value={employeeForm.status}
+                        onChange={(e) => setEmployeeForm(prev => ({...prev, status: e.target.value}))}
+                      >
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                      </select>
+                    ) : (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{
+                          display: 'inline-block', padding: '4px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: 600,
+                          background: employeeForm.status === 'onleave' ? '#fff3cd' : '#d4edda',
+                          color: employeeForm.status === 'onleave' ? '#856404' : '#155724',
+                          border: `1px solid ${employeeForm.status === 'onleave' ? '#ffeeba' : '#c3e6cb'}`
+                        }}>
+                          {employeeForm.status === 'onleave' ? 'On Leave' : 'Active'}
+                        </span>
+                        <span style={{ fontSize: '11px', color: '#6c757d' }}>(auto-computed from leave data)</span>
+                        <button type="button" onClick={() => setEmployeeForm(prev => ({...prev, status: 'inactive'}))}
+                          style={{ fontSize: '11px', color: '#dc3545', background: 'none', border: '1px solid #dc3545', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
+                        >Mark Inactive</button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1015,10 +1031,16 @@ const Employees = () => {
                       onChange={(e) => setEmployeeForm(prev => ({...prev, emergencyContactRelationship: e.target.value}))}
                     >
                       <option value="">Select Relationship</option>
-                      <option value="Parent">Parent</option>
-                      <option value="Spouse">Spouse</option>
-                      <option value="Sibling">Sibling</option>
+                      <option value="Father">Father</option>
+                      <option value="Mother">Mother</option>
+                      <option value="Wife">Wife</option>
+                      <option value="Husband">Husband</option>
+                      <option value="Brother">Brother</option>
+                      <option value="Sister">Sister</option>
+                      <option value="Son">Son</option>
+                      <option value="Daughter">Daughter</option>
                       <option value="Friend">Friend</option>
+                      <option value="Colleague">Colleague</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>

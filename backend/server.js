@@ -1,7 +1,37 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
 const store = require('./dataStore');
+
+// ==================== FILE UPLOAD SETUP ====================
+const uploadsDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+const multerStorage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadsDir),
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    cb(null, uniqueSuffix + path.extname(file.originalname).toLowerCase());
+  }
+});
+
+const multerFileFilter = (req, file, cb) => {
+  const allowed = ['.pdf', '.jpg', '.jpeg', '.png'];
+  const ext = path.extname(file.originalname).toLowerCase();
+  if (allowed.includes(ext)) cb(null, true);
+  else cb(new Error('Only PDF, JPG, JPEG and PNG files are allowed'), false);
+};
+
+const upload = multer({
+  storage: multerStorage,
+  fileFilter: multerFileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 } // 5 MB
+});
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -9,6 +39,8 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Serve uploaded files statically
+app.use('/uploads', express.static(uploadsDir));
 
 // Root route
 app.get('/', (req, res) => {
@@ -1946,7 +1978,8 @@ app.get('/api/leave-requests', (req, res) => {
       return {
         ...lr,
         employee_name: employee ? `${employee.first_name} ${employee.last_name}` : null,
-        leave_type_name: leaveType ? leaveType.name : null
+        leave_type_name: leaveType ? leaveType.name : null,
+        attachment_url: lr.attachment_filename ? `/uploads/${lr.attachment_filename}` : null
       };
     });
     
@@ -2042,6 +2075,13 @@ app.get('/api/leave-balances/:employeeId', (req, res) => {
     const year = parseInt(req.query.year) || new Date().getFullYear();
     const data = store.data;
     
+    const employee = data.employees.find(e => e.id === employeeId);
+    const empGender = employee ? (employee.gender || '').toLowerCase() : '';
+    const isFemale = empGender === 'female';
+    const isMale = empGender === 'male';
+    const maritalStatus = employee ? (employee.marital_status || '').toLowerCase() : '';
+    const isEligibleForParentalLeave = ['married', 'widowed', 'divorced'].includes(maritalStatus);
+    
     const balances = data.leave_balances
       .filter(lb => lb.employee_id === employeeId && lb.year === year)
       .map(lb => {
@@ -2049,8 +2089,16 @@ app.get('/api/leave-balances/:employeeId', (req, res) => {
         return {
           ...lb,
           leave_type_name: leaveType?.name,
-          color: leaveType?.color
+          color: leaveType?.color,
+          gender_restriction: leaveType?.gender_restriction || 'all'
         };
+      })
+      // Filter out leave types not eligible for this employee's gender and marital status
+      .filter(lb => {
+        const restriction = lb.gender_restriction;
+        if (restriction === 'female_only') return isFemale && isEligibleForParentalLeave;
+        if (restriction === 'male_only') return isMale && isEligibleForParentalLeave;
+        return true;
       });
     
     res.json(balances);
@@ -2081,24 +2129,30 @@ app.get('/api/leave-types/eligible/:employeeId', (req, res) => {
     }
     
     const gender = (employee.gender || '').toLowerCase();
-    const maritalStatus = (employee.marital_status || '').toLowerCase();
     const isFemale = gender === 'female';
-    const isMarried = maritalStatus === 'married';
+    const isMale = gender === 'male';
+    const maritalStatus = (employee ? (employee.marital_status || '') : '').toLowerCase();
+    const isEligibleForParentalLeave = ['married', 'widowed', 'divorced'].includes(maritalStatus);
     
     const eligibleLeaveTypes = store.data.leave_types.filter(lt => {
-      const typeName = lt.name.toLowerCase();
+      const restriction = lt.gender_restriction || 'all';
       
-      // Maternity Leave - only for married female employees
-      if (typeName.includes('maternity')) {
-        return isFemale && isMarried;
+      // Use the gender_restriction field if explicitly set
+      if (restriction === 'female_only') {
+        return isFemale && isEligibleForParentalLeave;
+      }
+      if (restriction === 'male_only') {
+        return isMale && isEligibleForParentalLeave;
       }
       
-      // Paternity/Parental Leave - only for married employees
-      if (typeName.includes('paternity') || typeName.includes('parental')) {
-        return isMarried;
+      // Fallback: name-based rules for legacy leave types without gender_restriction
+      if (restriction === 'all') {
+        const typeName = lt.name.toLowerCase();
+        if (typeName.includes('maternity')) return isFemale && isEligibleForParentalLeave;
+        if (typeName.includes('paternity') || typeName.includes('parental')) return isMale && isEligibleForParentalLeave;
       }
       
-      return true; // All other leave types are available to everyone
+      return true;
     });
     
     res.json(eligibleLeaveTypes);
@@ -2109,42 +2163,53 @@ app.get('/api/leave-types/eligible/:employeeId', (req, res) => {
 });
 
 // Apply for leave
-app.post('/api/leave-requests', (req, res) => {
+app.post('/api/leave-requests', upload.single('attachment'), (req, res) => {
   try {
-    const { employee_id, leave_type_id, start_date, end_date, reason, half_day, half_day_type } = req.body;
+    const employee_id = parseInt(req.body.employee_id);
+    const leave_type_id = parseInt(req.body.leave_type_id);
+    const { start_date, end_date, reason } = req.body;
+    const half_day = req.body.half_day === 'true' || req.body.half_day === true;
+    const half_day_type = req.body.half_day_type || 'first_half';
     
     // Validate employee exists
     const employee = store.data.employees.find(e => e.id === employee_id);
     if (!employee) {
+      if (req.file) fs.unlinkSync(req.file.path);
       return res.status(404).json({ error: 'Employee not found' });
     }
     
     // Validate leave type
     const leaveType = store.data.leave_types.find(lt => lt.id === leave_type_id);
     if (!leaveType) {
+      if (req.file) fs.unlinkSync(req.file.path);
       return res.status(400).json({ error: 'Invalid leave type' });
     }
     
-    // Maternity Leave restrictions - only for married female employees
-    const leaveTypeName = leaveType.name.toLowerCase();
-    if (leaveTypeName.includes('maternity')) {
-      const gender = (employee.gender || '').toLowerCase();
-      const maritalStatus = (employee.marital_status || '').toLowerCase();
-      
-      if (gender !== 'female') {
-        return res.status(400).json({ error: 'Maternity Leave is only available for female employees' });
-      }
-      if (maritalStatus !== 'married') {
-        return res.status(400).json({ error: 'Maternity Leave is only available for married employees. Please update your marital status in your profile if this is incorrect.' });
-      }
+    // Gender restriction check using gender_restriction field
+    const restriction = leaveType.gender_restriction || 'all';
+    const empGender = (employee.gender || '').toLowerCase();
+    const isFemaleEmp = empGender === 'female';
+    const isMaleEmp = empGender === 'male';
+    
+    if (restriction === 'female_only' && !isFemaleEmp) {
+      if (req.file) fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: `${leaveType.name} is only available for female employees` });
+    }
+    if (restriction === 'male_only' && !isMaleEmp) {
+      if (req.file) fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: `${leaveType.name} is only available for male employees` });
     }
     
-    // Parental/Paternity Leave restrictions - only for married employees
-    if (leaveTypeName.includes('parental') || leaveTypeName.includes('paternity')) {
-      const maritalStatus = (employee.marital_status || '').toLowerCase();
-      
-      if (maritalStatus !== 'married') {
-        return res.status(400).json({ error: 'Parental Leave is only available for married employees. Please update your marital status in your profile if this is incorrect.' });
+    // Legacy name-based fallback for leave types without explicit gender_restriction
+    const leaveTypeName = leaveType.name.toLowerCase();
+    if (restriction === 'all') {
+      if (leaveTypeName.includes('maternity') && !isFemaleEmp) {
+        if (req.file) fs.unlinkSync(req.file.path);
+        return res.status(400).json({ error: 'Maternity Leave is only available for female employees' });
+      }
+      if ((leaveTypeName.includes('paternity') || leaveTypeName.includes('parental')) && !isMaleEmp) {
+        if (req.file) fs.unlinkSync(req.file.path);
+        return res.status(400).json({ error: `${leaveType.name} is only available for male employees` });
       }
     }
     
@@ -2157,6 +2222,22 @@ app.post('/api/leave-requests', (req, res) => {
     // Adjust for half day
     if (half_day && days === 1) {
       days = 0.5;
+    }
+    
+    // Check max consecutive days restriction
+    const maxConsecutive = leaveType.max_consecutive_days || 0;
+    if (maxConsecutive > 0 && days > maxConsecutive) {
+      if (req.file) fs.unlinkSync(req.file.path);
+      return res.status(400).json({
+        error: `${leaveType.name} is limited to ${maxConsecutive} consecutive day(s) per request. You requested ${days} day(s). Please split into separate requests.`
+      });
+    }
+    
+    // Check attachment requirement
+    if (leaveType.requires_attachment && !req.file) {
+      return res.status(400).json({
+        error: `${leaveType.name} requires a supporting document (PDF, JPG or PNG). Please upload your certificate or medical document.`
+      });
     }
     
     // Check available balance
@@ -2184,7 +2265,9 @@ app.post('/api/leave-requests', (req, res) => {
       applied_date: new Date().toISOString().split('T')[0],
       approved_by: null,
       approved_date: null,
-      comments: null
+      comments: null,
+      attachment_filename: req.file ? req.file.filename : null,
+      attachment_original_name: req.file ? req.file.originalname : null
     };
     
     store.data.leave_requests.push(newRequest);
@@ -2829,12 +2912,21 @@ app.post('/api/settings/leave-types', (req, res) => {
     const newLeaveType = { id: newId, ...req.body };
     store.data.leave_types.push(newLeaveType);
     
-    // AUTO-CREATE leave balances for ALL active employees
+    // AUTO-CREATE leave balances for eligible employees only
     const currentYear = new Date().getFullYear();
-    const employees = store.data.employees.filter(e => e.status !== 'inactive');
+    const restriction = newLeaveType.gender_restriction || 'all';
+    let eligibleEmployees = store.data.employees.filter(e => e.status !== 'inactive');
+    
+    // Filter employees by gender restriction
+    if (restriction === 'female_only') {
+      eligibleEmployees = eligibleEmployees.filter(e => (e.gender || '').toLowerCase() === 'female');
+    } else if (restriction === 'male_only') {
+      eligibleEmployees = eligibleEmployees.filter(e => (e.gender || '').toLowerCase() === 'male');
+    }
+    
     const maxBalanceId = Math.max(...store.data.leave_balances.map(lb => lb.id), 0);
     
-    employees.forEach((emp, index) => {
+    eligibleEmployees.forEach((emp, index) => {
       const newBalance = {
         id: maxBalanceId + index + 1,
         employee_id: emp.id,
